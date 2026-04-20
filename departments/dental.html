@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dental Department | Panraf Hospital</title>
+    <link rel="preload" as="image" href="../img/Dental/IMG-20260105-WA0006.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      :root {
+        --dept-base: #0D1B2A;
+        --dept-card: #112233;
+        --dept-accent: #00C896;
+        --dept-mint: #E0F2F1; /* Clean white/mint fresh palette */
+        --dept-teal-light: #4DB6AC;
+      }
+      
+      h1, h2, h3, .dept-title {
+        font-family: 'Outfit', sans-serif;
+      }
+
+      /* Hero U1: Floating overlapping elements */
+      .hero-floating {
+        position: relative;
+        height: 100vh;
+        min-height: 700px;
+        background: var(--bg-body);
+        overflow: hidden;
+      }
+
+      .floating-curve-1 {
+        position: absolute;
+        top: -10%; right: -5%;
+        width: 60%; height: 70%;
+        background: var(--color-aqua-light);
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        opacity: 0.5;
+        animation: floatShape 15s ease-in-out infinite alternate;
+      }
+      
+      .floating-curve-2 {
+        position: absolute;
+        bottom: -20%; left: -10%;
+        width: 50%; height: 60%;
+        background: var(--color-aqua);
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        opacity: 0.1;
+        animation: floatShape 20s ease-in-out infinite alternate-reverse;
+      }
+
+      @keyframes floatShape {
+        0% { transform: scale(1) translate(0, 0) rotate(0deg); }
+        100% { transform: scale(1.1) translate(5%, 5%) rotate(10deg); }
+      }
+
+      .overlap-card-top {
+        position: absolute;
+        top: 20%; right: 10%;
+        background: var(--bg-card);
+        color: var(--text-main);
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color);
+        z-index: 3;
+        transform: rotate(5deg);
+      }
+      
+      .overlap-card-bottom {
+        position: absolute;
+        bottom: 15%; right: 25%;
+        background: var(--color-aqua-dark);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        z-index: 2;
+      }
+
+      /* Motif U2: Clean White Curves */
+      .clean-curve-section {
+        background: var(--bg-card);
+        border-radius: 4rem;
+        margin: -3rem 1.5rem 0;
+        position: relative;
+        z-index: 10;
+        box-shadow: var(--shadow-sm);
+        padding: 5rem 0;
+      }
+
+      /* Stats U3: Icon-Badge Grid */
+      .badge-grid-item {
+        background: var(--bg-body);
+        color: var(--text-main);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        text-align: center;
+        transition: transform 0.3s ease, background 0.3s ease;
+        border: 1px solid var(--border-color);
+      }
+      .badge-grid-item:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-sm);
+      }
+      .stat-icon {
+        width: 60px; height: 60px;
+        background: var(--bg-card);
+        color: var(--color-aqua);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color);
+      }
+      
+      .accordion-button {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600;
+        background-color: var(--bg-card);
+        color: var(--text-main);
+      }
+      .accordion-button:not(.collapsed) {
+        background-color: var(--color-aqua-light);
+        color: var(--color-aqua);
+      }
+      .accordion-item {
+        background-color: var(--bg-card);
+        border-color: var(--border-color);
+      }
+      
+      .btn-mint {
+        background: var(--color-aqua);
+        color: white;
+        border-radius: 2rem;
+        border: none;
+      }
+      .btn-mint:hover { background: var(--color-aqua-dark); color: white;}
+      
+      .text-teal { color: var(--color-aqua); }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section d-flex align-items-center" style="background: url('../img/dental/enhanced_image.jpg') center/cover no-repeat;">
+      <div class="hero-overlay"></div>
+      <div class="container position-relative z-2">
+        <div class="row">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+            <span class="badge bg-aqua-soft text-aqua mb-3 px-3 py-2 rounded-pill shadow-sm">PANRAF DENTAL CARE</span>
+            <h1 class="display-3 fw-bold text-white mb-4">
+              Design Your <br/>Perfect <span class="text-smile-accent">Smile.</span>
+            </h1>
+            <p class="lead text-white-50 mb-5 w-75">
+              Experience pain-free dentistry with modern technology, focusing on comprehensive oral health, cosmetic restoration, and brilliant smiles.
+            </p>
+            <div class="d-flex gap-3">
+              <a href="../index.html#contact" class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect fw-bold shadow-lg text-white">Book Appointment</a>
+              <a href="#services" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold shadow-sm">Our Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+
+      
+      <!-- S2: Dental Services -->
+      <section class="py-5">
+        <div class="container">
+          <div class="text-center mb-5" data-aos="fade-up">
+            <h6 class="text-teal fw-bold text-uppercase ls-1" font-family: 'Outfit', sans-serif;>Our Expertise</h6>
+            <h2 class="display-5 dept-title">Comprehensive Dental Services</h2>
+            <div class="divider mx-auto mt-3"></div>
+          </div>
+          
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="text-center px-4 py-3">
+                <div class="stat-icon mx-auto mx-auto mb-4" style="width: 80px; height: 80px; font-size: 2rem;"><i class="fas fa-teeth-open"></i></div>
+                <h4 class="dept-title">General Dentistry</h4>
+                <p class="text-muted small">Routine checkups, cleanings, fillings, and preventative care to maintain long-term oral health.</p>
+              </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="text-center px-4 py-3">
+                <div class="stat-icon mx-auto mb-4" style="width: 80px; height: 80px; font-size: 2rem;"><i class="fas fa-magic"></i></div>
+                <h4 class="dept-title">Cosmetic Procedures</h4>
+                <p class="text-muted small">Laser teeth whitening, porcelain veneers, and complete smile makeovers.</p>
+              </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+              <div class="text-center px-4 py-3">
+                <div class="stat-icon mx-auto mb-4" style="width: 80px; height: 80px; font-size: 2rem;"><i class="fas fa-tools"></i></div>
+                <h4 class="dept-title">Orthodontics & Implants</h4>
+                <p class="text-muted small">Braces, clear aligners, root canals, and permanent implant restorations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S3: Smile Stats (Icon-Badge Grid) -->
+      <section class="py-6 section-bg" style="border-radius: 4rem;">
+        <div class="container">
+          <div class="row align-items-center">
+             <div class="col-lg-5 mb-4 mb-lg-0" data-aos="fade-right">
+               <h2 class="display-6 dept-title mb-4">Milestones in <br/>Oral Healthcare</h2>
+               <p class="text-muted mb-4">Our clinic is dedicated to restoring confidence one smile at a time, backed by years of specialized practice and community trust.</p>
+               <a href="#contact" class="btn btn-outline-aqua rounded-pill px-4">Read Testimonials</a>
+             </div>
+             <div class="col-lg-7">
+               <div class="row g-4">
+                  <div class="col-sm-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="badge-grid-item">
+                      <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                      <h3 class="dept-title text-teal mb-1">5,000+</h3>
+                      <p class="text-muted small m-0 text-uppercase fw-bold">Smiles Restored</p>
+                    </div>
+                  </div>
+                  <div class="col-sm-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="badge-grid-item">
+                      <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+                      <h3 class="dept-title text-teal mb-1">10+</h3>
+                      <p class="text-muted small m-0 text-uppercase fw-bold">Expert Dentists</p>
+                    </div>
+                  </div>
+                  <div class="col-sm-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="badge-grid-item">
+                      <div class="stat-icon"><i class="fas fa-crown"></i></div>
+                      <h3 class="dept-title text-teal mb-1">99%</h3>
+                      <p class="text-muted small m-0 text-uppercase fw-bold">Success Rate</p>
+                    </div>
+                  </div>
+                  <div class="col-sm-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="badge-grid-item">
+                      <div class="stat-icon"><i class="fas fa-tooth"></i></div>
+                      <h3 class="dept-title text-teal mb-1">1,200</h3>
+                      <p class="text-muted small m-0 text-uppercase fw-bold">Implants Placed</p>
+                    </div>
+                  </div>
+               </div>
+             </div>
+          </div>
+         </div>
+      </section>
+
+      <!-- S4/S5: FAQ & Doctors -->
+      <section class="py-6">
+        <div class="container">
+           <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 dept-title">Patient Resources</h2>
+            <div class="divider mx-auto mt-3"></div>
+          </div>
+          
+          <div class="row g-5">
+             <div class="col-lg-6" data-aos="fade-up">
+                <h4 class="dept-title mb-4">Frequently Asked Questions</h4>
+                <div class="accordion" id="dentalFaq">
+                  <div class="accordion-item shadow-sm mb-3 border-0 rounded-4 overflow-hidden">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        Is teeth whitening safe for enamel?
+                      </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#dentalFaq">
+                      <div class="accordion-body text-muted small">
+                        Yes. When performed by our professionals, we use clinically approved gels that lift stains without damaging the underlying enamel structure.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item shadow-sm mb-3 border-0 rounded-4 overflow-hidden">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        How long does a root canal take?
+                      </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#dentalFaq">
+                      <div class="accordion-body text-muted small">
+                        A typical root canal procedure is completed within one to two hours. With modern anesthesia, the process is practically painless.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item shadow-sm mb-3 border-0 rounded-4 overflow-hidden">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        Do you offer payment plans for braces?
+                      </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#dentalFaq">
+                      <div class="accordion-body text-muted small">
+                        We offer flexible installment plans for extensive orthodontic treatments. Please speak with our billing department during your consultation.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+             </div>
+             
+             <div class="col-lg-6 text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="p-5 bg-card border-0 rounded-4 h-100 shadow-sm hover-lift d-flex flex-column justify-content-center align-items-center">
+                   <div style="width: 120px; height: 120px; border-radius: 50%; padding: 5px; background: linear-gradient(135deg, var(--color-aqua-dark), var(--color-aqua)); margin-bottom: 1rem;">
+                      <img loading="lazy" decoding="async" src="../img/Doctors/IMG_20260413_233029.png" class="img-fluid rounded-circle w-100 h-100" style="object-fit: cover;" alt="Lead Dentist">
+                   </div>
+                   <h4 class="dept-title m-0">Dr. Smiles</h4>
+                   <p class="text-teal small fw-bold text-uppercase mb-3">Lead Orthodontist</p>
+                   <p class="text-muted small">"Our philosophy is simple: prevention first, painless intervention second. We want you to look forward to your dental visits."</p>
+                </div>
+             </div>
+          </div>
+        </div>
+      </section>
+
+
+    <!-- S6: CTA Booking -->
+    <section id="contact" class="pb-6 pt-5 section-bg text-center">
+      <div class="container">
+        <div class="p-5 rounded-4 bg-card shadow-sm border border-light-subtle">
+          <h2 class="display-5 dept-title mb-3">Ready for your checkup?</h2>
+          <p class="text-muted mb-4 mx-auto" style="max-width: 500px;">Book your appointment today and take the first step towards a healthier, brighter smile.</p>
+          <a href="tel:+2348000000000" class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect fw-bold shadow-lg">Call Reception</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

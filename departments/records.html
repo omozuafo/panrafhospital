@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medical Records Department | Panraf Hospital</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      :root {
+        --dept-accent: #00C896;
+        --dept-amber: #f39c12; /* Folder/Data amber accent */
+      }
+
+      /* Hero U1: Full-bleed image with centered overlay */
+      .hero-full-bleed {
+        position: relative;
+        height: 100vh;
+        min-height: 600px;
+        background: url('../img/records/IMG-20260116-WA0130.jpg') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .hero-full-bleed::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+      }
+
+      /* Hero U1: Left-aligned with animated folder CSS graphic */
+      .hero-matrix {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .folder-animation {
+        position: relative;
+        width: 300px;
+        height: 200px;
+        margin: 0 auto;
+        perspective: 1000px;
+      }
+
+      .folder-back {
+        position: absolute;
+        bottom: 0; left: 0;
+        width: 100%; height: 180px;
+        background: #d35400;
+        border-radius: 5px 15px 5px 5px;
+      }
+      .folder-back::before {
+        content: ''; position: absolute;
+        top: -20px; left: 0; width: 100px; height: 20px;
+        background: #d35400; border-radius: 5px 15px 0 0;
+      }
+
+      .folder-paper {
+        position: absolute;
+        bottom: 15px; left: 5%;
+        width: 90%; height: 160px;
+        background: white;
+        border-radius: 2px;
+        display: flex; flex-direction: column; gap: 8px; padding: 20px;
+        box-shadow: 0 -5px 10px rgba(0,0,0,0.1);
+        transform: translateY(0);
+        animation: paper-slide 4s ease-in-out infinite;
+      }
+      .folder-paper .line { width: 100%; height: 4px; background: #e0e0e0; border-radius: 2px; }
+      .folder-paper .line:nth-child(2) { width: 80%; }
+      .folder-paper .line:nth-child(4) { width: 60%; background: var(--dept-accent); }
+
+      .folder-front {
+        position: absolute;
+        bottom: 0; left: 0;
+        width: 100%; height: 180px;
+        background: var(--dept-amber);
+        border-radius: 5px;
+        box-shadow: inset 0 20px 20px rgba(0,0,0,0.05);
+        transform-origin: bottom;
+        animation: folder-flap 4s ease-in-out infinite;
+      }
+
+      @keyframes paper-slide {
+        0%, 100% { transform: translateY(0); opacity: 0.8; }
+        50% { transform: translateY(-40px); opacity: 1; }
+      }
+      @keyframes folder-flap {
+        0%, 100% { transform: rotateX(10deg); }
+        50% { transform: rotateX(30deg); }
+      }
+
+      /* Data Cards */
+      .data-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-left: 4px solid var(--dept-amber);
+        padding: 2rem;
+        position: relative;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .data-card:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 8px 8px 0 rgba(243, 156, 18, 0.2);
+      }
+      /* Folded corner effect */
+      .data-card::before {
+        content: ''; position: absolute;
+        top: 0; right: 0;
+        border-width: 0 20px 20px 0;
+        border-style: solid;
+        border-color: var(--bg-body) var(--bg-body) var(--border-color) var(--border-color);
+      }
+
+      /* Stats U3: Typed out console style metrics */
+      .console-box {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 1.5rem;
+        font-family: 'Outfit', sans-serif;
+        color: var(--color-aqua-dark);
+        position: relative;
+        box-shadow: var(--shadow-sm);
+      }
+      .console-box::before {
+        content: 'TERMINAL v2.1'; position: absolute;
+        top: 0; left: 0; width: 100%; background: var(--border-color); color: var(--text-muted);
+        padding: 2px 10px; font-size: 0.7rem; letter-spacing: 1px;
+        font-weight: 600;
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px;
+      }
+      
+      .typewriter P {
+        overflow: hidden; /* Ensures the content is not revealed until the animation */
+        border-right: .15em solid orange; /* The typwriter cursor */
+        white-space: nowrap; /* Keeps the content on a single line */
+        margin: 0 auto; /* Gives that scrolling effect as the typing happens */
+        letter-spacing: .15em; /* Adjust as needed */
+      }
+      
+      .stat-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-color); padding: 0.5rem 0;}
+
+      .btn-amber { background: var(--dept-amber); color: var(--dept-base); font-weight: bold; border-radius: 2px; }
+      .btn-amber:hover { background: #d35400; color: white; }
+
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+      .cursor-blink { animation: blink 1s step-end infinite; }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- S1: Hero Section -->
+    <header class="hero-full-bleed">
+      <div class="container position-relative z-2" data-aos="zoom-in" data-aos-duration="1000">
+         <div class="row">
+           <div class="col-lg-8">
+             <span class="badge mb-3" style="background: rgba(243, 156, 18, 0.1); color: var(--dept-amber); border: 1px solid var(--dept-amber);">[0x01] INFORMATION DEPT</span>
+             <h1 class="display-3 fw-bold mb-4 text-white">
+               Custodians of <br/><span style="color: var(--dept-amber);">Patient History.</span>
+             </h1>
+             <p class="text-white-50 mb-5 text-start" style="max-width: 500px; font-weight: 300;">
+               Managing the lifecycle of medical documentation. Ensuring rapid retrieval, secure archiving, and absolute confidentiality of your health data.
+             </p>
+             <div class="d-flex gap-3">
+                <a href="../index.html#contact" class="btn btn-aqua rounded-pill px-5 py-3 glow-effect fw-bold focus-ring">Retrieve Record</a>
+                <a href="#services" class="btn btn-outline-aqua rounded-pill px-4 py-3 glow-effect fw-bold">View Protocols</a>
+             </div>
+           </div>
+         </div>
+      </div>
+    </header>
+
+    <!-- S2: Record Management Services -->
+    <section id="services" class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="fw-bold text-amber" style="color: var(--dept-amber);">> /mnt/services/</span>
+          <h2 class="display-5 fw-bold mt-2">Data Operations</h2>
+          <div class="divider mx-auto mt-3" style="background: var(--dept-amber);"></div>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="data-card h-100">
+              <i class="fas fa-archive fa-2x mb-4" style="color: var(--dept-amber);"></i>
+              <h4 class="fw-bold">Physical Archiving</h4>
+              <p class="small text-muted mt-2">Meticulously cataloged legacy paper files maintained in climate-controlled secure storage.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="data-card h-100">
+              <i class="fas fa-database fa-2x mb-4" style="color: var(--dept-amber);"></i>
+              <h4 class="fw-bold">EMR System</h4>
+              <p class="small text-muted mt-2">Electronic Medical Records providing instant access to patient histories for active clinical staff.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="data-card h-100">
+              <i class="fas fa-share-square fa-2x mb-4" style="color: var(--dept-amber);"></i>
+              <h4 class="fw-bold">Data Dissemination</h4>
+              <p class="small text-muted mt-2">Authorized routing of medical reports to HMOs, referring doctors, and patients upon request.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Digitization Stats (Console Box) -->
+    <section class="py-6">
+      <div class="container">
+        <div class="row align-items-center">
+           <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+              <h2 class="display-6 fw-bold mb-4">Digitization Progress</h2>
+              <p class="text-muted mb-4">
+                 Panraf Hospital is aggressively transitioning to a fully paperless system. This reduces physical footprint, speeds up retrieval times, and eliminates the risk of lost documentation.
+              </p>
+              <div class="d-flex align-items-center gap-3">
+                 <div class="progress flex-grow-1 bg-secondary" style="height: 10px; border-radius: 2px;">
+                   <div class="progress-bar" role="progressbar" style="width: 85%; background: var(--dept-amber);" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                 </div>
+                 <span class="fw-bold">85% COMPLETE</span>
+              </div>
+           </div>
+           <div class="col-lg-6 offset-lg-1" data-aos="fade-left">
+              <div class="console-box pt-4 mt-2">
+                 <div class="stat-row">
+                    <span>> query_total_entries</span>
+                     <span class="fw-bold text-main">142,850</span>
+                 </div>
+                 <div class="stat-row">
+                    <span>> retrieval_latency_avg</span>
+                     <span class="fw-bold text-main">1.2ms</span>
+                 </div>
+                 <div class="stat-row">
+                    <span>> uptime_percentage</span>
+                     <span class="fw-bold text-main">99.98%</span>
+                 </div>
+                 <div class="stat-row">
+                    <span>> active_hmo_links</span>
+                     <span class="fw-bold text-main">24 verified</span>
+                 </div>
+                 <div class="mt-3 text-muted">
+                    <span>> Systems nominal. <span class="cursor-blink">_</span></span>
+                 </div>
+              </div>
+           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Confidentiality Protocol -->
+    <section class="py-6 bg-card">
+      <div class="container text-center">
+        <div class="mb-5" data-aos="fade-up">
+          <span class="fw-bold text-danger">> WARNING: RESTRICTED ACCESS</span>
+          <h2 class="display-5 fw-bold mt-2">Confidentiality Protocol</h2>
+          <p class="text-muted mt-3 mx-auto" style="max-width: 600px;">We enforce strict Access Control Lists (ACLs) to ensure only authorized personnel handle your sensitive medical data.</p>
+        </div>
+        
+        <div class="row g-0 shadow-lg rounded" data-aos="fade-up" style="overflow: hidden; border: 1px solid var(--border-color);">
+           <div class="col-md-4 p-4 bg-card text-main text-start" style="border-right: 1px solid var(--border-color);">
+              <i class="fas fa-lock text-amber fa-2x mb-3" style="color: var(--dept-amber);"></i>
+              <h5 class="fw-bold">Encryption</h5>
+              <p class="text-muted small">All digital EMR entries are encrypted at rest and in transit.</p>
+           </div>
+           <div class="col-md-4 p-4 bg-card text-main text-start" style="border-right: 1px solid var(--border-color);">
+              <i class="fas fa-user-shield text-amber fa-2x mb-3" style="color: var(--dept-amber);"></i>
+              <h5 class="fw-bold">Authorization</h5>
+              <p class="text-muted small">Multi-factor authentication required for staff database access.</p>
+           </div>
+           <div class="col-md-4 p-4 bg-card text-main text-start">
+              <i class="fas fa-history text-amber fa-2x mb-3" style="color: var(--dept-amber);"></i>
+              <h5 class="fw-bold">Audit Trails</h5>
+              <p class="text-muted small">Every file view, edit, or print is immutably logged for tracking.</p>
+           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Document Request CTA -->
+    <section id="contact" class="py-6 position-relative text-center mt-5 section-bg">
+      <div class="container p-5 bg-card shadow-lg" style="border: 1px solid var(--border-color); border-radius: 8px;">
+        <h2 class="display-5 fw-bold mb-3">Execute File Request</h2>
+        <p class="text-muted mb-4 mx-auto" style="max-width: 500px;">
+          Need a copy of your medical history, test results, or a referral letter? Submit a formal request to the records desk.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="../index.html#contact" class="btn btn-aqua rounded-pill px-5 py-3 glow-effect fw-bold">INITIATE REQUEST</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dietary & Kitchen Department | Panraf Hospital</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      :root {
+        --dept-accent: #00C896;
+        --dept-warm-orange: #e67e22;
+        --dept-warm-yellow: #f1c40f;
+      }
+
+      .text-orange { color: var(--dept-warm-orange); }
+
+      /* Service feature pills */
+      .food-pill {
+        background: var(--bg-card);
+        border-radius: 50rem;
+        padding: 1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color);
+        transition: transform 0.3s ease;
+      }
+      .food-pill:hover { transform: translateY(-5px); }
+      .food-pill-icon {
+        width: 50px; height: 50px;
+        background: rgba(230, 126, 34, 0.1);
+        color: var(--dept-warm-orange);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.2rem;
+      }
+
+      /* Stats U3: Circular rating charts */
+      .circle-chart {
+        width: 150px; height: 150px;
+        display: block; margin: 0 auto 1.5rem;
+      }
+      .circle-bg {
+        fill: none; stroke: var(--border-color); stroke-width: 3.8;
+      }
+      .circle {
+        fill: none; stroke: var(--dept-warm-orange); stroke-width: 3.8;
+        stroke-linecap: round;
+        transition: stroke-dasharray 2s ease-out;
+      }
+      .percentage {
+        fill: var(--text-main); font-weight: bold; font-size: 0.5em;
+        text-anchor: middle;
+      }
+      
+      .btn-orange {
+        background: var(--dept-warm-orange);
+        color: white;
+        border-radius: 2rem;
+        padding: 1rem 2rem;
+      }
+      .btn-orange:hover {
+        background: #d35400; color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section d-flex align-items-center" style="background: url('../img/kitchen/food.jpg') center/cover no-repeat;">
+      <div class="hero-overlay"></div>
+      <div class="container position-relative z-2">
+        <div class="row">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+            <span class="badge bg-aqua-soft text-aqua mb-3 px-3 py-2 rounded-pill shadow-sm">CLINICAL NUTRITION</span>
+            <h1 class="display-3 fw-bold text-white mb-4">
+              Food as <br/>Medicine.
+            </h1>
+            <p class="lead text-white-50 mb-5 w-75">
+              Healing starts from within. Our culinary team and clinical dietitians collaborate to create nutritious, therapeutic meals tailored precisely to your recovery needs.
+            </p>
+            <div class="d-flex gap-3">
+              <a href="../index.html#contact" class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect fw-bold shadow-lg text-white">View IPD Menu</a>
+              <a href="../index.html#contact" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold shadow-sm">Consult Dietitian</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- S2: Dietary Programs (Pills) -->
+    <section class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-orange fw-bold text-uppercase ls-1 font-family-outfit">Specialized Care</h6>
+          <h2 class="display-5 fw-bold">Therapeutic Diets</h2>
+          <div class="divider mx-auto mt-3 bg-orange"></div>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+             <div class="food-pill h-100">
+                <div class="food-pill-icon"><i class="fas fa-heartbeat"></i></div>
+                <div>
+                   <h5 class="fw-bold m-0">Cardiovascular Diet</h5>
+                   <p class="small text-muted m-0">Low-sodium, heart-healthy fats.</p>
+                </div>
+             </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+             <div class="food-pill h-100">
+                <div class="food-pill-icon"><i class="fas fa-cube"></i></div>
+                <div>
+                   <h5 class="fw-bold m-0">Diabetic Control</h5>
+                   <p class="small text-muted m-0">Glycemic index regulated meals.</p>
+                </div>
+             </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+             <div class="food-pill h-100">
+                <div class="food-pill-icon"><i class="fas fa-child"></i></div>
+                <div>
+                   <h5 class="fw-bold m-0">Pediatric Nutrition</h5>
+                   <p class="small text-muted m-0">Appetizing, nutrient-dense growth food.</p>
+                </div>
+             </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+             <div class="food-pill h-100">
+                <div class="food-pill-icon"><i class="fas fa-water"></i></div>
+                <div>
+                   <h5 class="fw-bold m-0">Renal Support</h5>
+                   <p class="small text-muted m-0">Potassium & fluid restricted regimens.</p>
+                </div>
+             </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+             <div class="food-pill h-100">
+                <div class="food-pill-icon"><i class="fas fa-blender"></i></div>
+                <div>
+                   <h5 class="fw-bold m-0">Post-Op Liquid Diet</h5>
+                   <p class="small text-muted m-0">Clear and full liquid transitions.</p>
+                </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Kitchen Stats (Circular charts) -->
+    <section class="py-6 section-bg">
+      <div class="container">
+        <div class="row align-items-center">
+           <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+              <h2 class="display-6 fw-bold mb-4">Exceptional Culinary Standards</h2>
+              <p class="text-muted mb-4 font-family-outfit" style="line-height: 1.8;">
+                 Hospital food doesn't have to be bland. We measure our success not just by clinical nutrition guidelines, but by patient satisfaction and plate finish rates. Good taste encourages eating, which is vital for recovery.
+              </p>
+           </div>
+           <div class="col-lg-7" data-aos="fade-left">
+              <div class="row text-center chart-container">
+                 <div class="col-4">
+                    <svg viewBox="0 0 36 36" class="circle-chart">
+                      <path class="circle-bg"
+                        d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                      <path class="circle"
+                        stroke-dasharray="0 100"
+                        data-stroke="98"
+                        d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                      <text x="18" y="20.35" class="percentage">98%</text>
+                    </svg>
+                    <h6 class="fw-bold m-0">Hygiene Rating</h6>
+                 </div>
+                 <div class="col-4">
+                    <svg viewBox="0 0 36 36" class="circle-chart">
+                      <path class="circle-bg"
+                        d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                      <path class="circle"
+                        stroke-dasharray="0 100"
+                        data-stroke="92"
+                        stroke="#f1c40f"
+                        d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                      <text x="18" y="20.35" class="percentage">92%</text>
+                    </svg>
+                    <h6 class="fw-bold m-0">Patient Approval</h6>
+                 </div>
+                 <div class="col-4">
+                    <svg viewBox="0 0 36 36" class="circle-chart">
+                      <path class="circle-bg"
+                        d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                      <path class="circle"
+                        stroke-dasharray="0 100"
+                        data-stroke="100"
+                        stroke="#2ecc71"
+                        d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                      <text x="18" y="20.35" class="percentage">100%</text>
+                    </svg>
+                    <h6 class="fw-bold m-0">Diet Compliance</h6>
+                 </div>
+              </div>
+           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Sourcing & Hygiene -->
+    <section class="py-6">
+      <div class="container">
+         <div class="row justify-content-center">
+            <div class="col-lg-10">
+               <div class="bg-card text-main border-0 rounded-4 p-5 text-center shadow-lg position-relative overflow-hidden" data-aos="zoom-in">
+                  <i class="fas fa-utensils fa-4x mb-4 text-orange opacity-25" style="position: absolute; right: 5%; bottom: -5%;"></i>
+                  <i class="fas fa-seedling fa-4x mb-4 opacity-10" style="position: absolute; left: 5%; top: 10%; color: var(--dept-accent);"></i>
+                  
+                  <h3 class="fw-bold mb-4 position-relative z-2">Farm to Bedside</h3>
+                  <p class="font-family-outfit mb-5 mx-auto opacity-75 position-relative z-2" style="max-width: 700px;">
+                     To ensure maximum nutritional value, we source fresh produce from certified local farms. Our kitchen operates under the strictest Hazard Analysis Critical Control Point (HACCP) regulations, ensuring zero cross-contamination and absolute food safety for immunocompromised patients.
+                  </p>
+                  
+                  <div class="row text-start g-4 position-relative z-2 pt-4 border-top">
+                     <div class="col-md-4">
+                        <i class="fas fa-check-circle text-orange mb-2"></i>
+                        <h6 class="fw-bold">Daily Prep</h6>
+                        <p class="small opacity-50 font-family-outfit">No frozen reheats. All patient meals are cooked fresh daily.</p>
+                     </div>
+                     <div class="col-md-4">
+                        <i class="fas fa-check-circle text-orange mb-2"></i>
+                        <h6 class="fw-bold">Allergen Free</h6>
+                        <p class="small opacity-50 font-family-outfit">Dedicated prep stations for severe allergy profiles.</p>
+                     </div>
+                     <div class="col-md-4">
+                        <i class="fas fa-check-circle text-orange mb-2"></i>
+                        <h6 class="fw-bold">Temp Controlled</h6>
+                        <p class="small opacity-50 font-family-outfit">Thermal trolleys keep hot food hot to the ward delivery.</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+    </section>
+    
+    <!-- S5: CTA -->
+    <section id="dietitian" class="py-6 section-bg text-center">
+       <div class="container">
+          <div class="mb-4">
+             <i class="fas fa-apple-alt fa-3x text-orange mb-3"></i>
+          </div>
+          <h2 class="display-5 fw-bold mb-4">Outpatient Counseling</h2>
+          <p class="text-muted mb-5 mx-auto" style="max-width: 600px;">
+             Our clinical dietitians are available for personalized meal plan consultations for managing obesity, diabetes, and gastrointestinal conditions post-discharge.
+          </p>
+          <a href="../index.html#contact" class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect fw-bold shadow">Book a Consultation</a>
+       </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+
+    <!-- Circular Chart Animation -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const circles = document.querySelectorAll('.circle');
+        let animated = false;
+
+        const observer = new IntersectionObserver((entries) => {
+          if(entries[0].isIntersecting && !animated) {
+            circles.forEach(circle => {
+              const strokeVal = circle.getAttribute('data-stroke');
+              circle.style.strokeDasharray = `${strokeVal}, 100`;
+            });
+            animated = true;
+          }
+        }, { threshold: 0.5 });
+        
+        const chartContainer = document.querySelector('.chart-container');
+        if(chartContainer) observer.observe(chartContainer);
+      });
+    </script>
+  </body>
+</html>

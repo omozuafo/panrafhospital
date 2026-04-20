@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services | Panraf Hospital</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link rel="icon" href="img/logo/logo.png" type="image/png" />
+
+    <style>
+      /* Page Specific Hero Override */
+      .services-hero {
+        background: url("img/Services/IMG-20260105-WA0072.jpg") center/cover no-repeat;
+      }
+      .hero-overlay {
+        background: linear-gradient(
+          135deg,
+          rgba(20, 116, 111, 0.9),
+          rgba(0, 50, 70, 0.8)
+        );
+      }
+      /* Pulse ring animation for diagnostic section icons */
+      @keyframes pulse-ring {
+        0%   { transform: translate(-50%, -50%) scale(1);   opacity: 0.5; }
+        80%  { transform: translate(-50%, -50%) scale(1.7); opacity: 0;   }
+        100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0;   }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+          <img src="img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section services-hero d-flex align-items-center">
+      <div class="hero-overlay"></div>
+      <div class="container position-relative z-2">
+        <div class="row">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+            <span
+              class="badge bg-aqua-soft text-aqua mb-3 px-3 py-2 rounded-pill"
+              >Clinical Excellence</span
+            >
+            <h1 class="display-3 fw-bold text-white mb-4">
+              Comprehensive Services <br />For Your Well-being
+            </h1>
+            <p class="lead text-white-50 mb-5 text-start" style="max-width: 600px;">
+              From routine check-ups to complex surgical procedures, Panraf
+              Hospital offers a full spectrum of medical services delivered with
+              compassion and expertise.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Emergency Section -->
+    <section class="py-6 bg-aqua text-white position-relative overflow-hidden">
+      <div class="position-absolute top-0 end-0 p-5 opacity-10">
+        <i class="fas fa-ambulance fa-10x text-white"></i>
+      </div>
+      <div class="container position-relative z-2">
+        <div class="row align-items-center">
+          <div class="col-lg-8" data-aos="fade-right">
+            <h2 class="fw-bold display-5 mb-3">
+              Emergency &amp; Trauma Care (24/7)
+            </h2>
+            <p class="lead opacity-90 mb-4">
+              When seconds count, our emergency team is ready. We provide rapid,
+              life-saving care for trauma, cardiac emergencies, and critical
+              conditions 24 hours a day, 7 days a week.
+            </p>
+            <ul class="list-unstyled d-flex flex-wrap gap-4 mb-0">
+              <li class="d-flex align-items-center gap-2">
+                <i class="fas fa-check-circle"></i> Rapid Response
+              </li>
+              <li class="d-flex align-items-center gap-2">
+                <i class="fas fa-check-circle"></i> Advanced Life Support
+              </li>
+              <li class="d-flex align-items-center gap-2">
+                <i class="fas fa-check-circle"></i> Trauma Specialists
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-4 mt-lg-0" data-aos="fade-left">
+            <a
+              href="tel:+2348000000000"
+              class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect fw-bold shadow-lg"
+            >
+              Call Emergency
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Services Grid -->
+    <section class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Primary Care</h6>
+          <h2 class="fw-bold display-6">Outpatient &amp; Consultations</h2>
+          <div class="divider mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4">
+          <!-- OPD -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div
+              class="card h-100 border-0 shadow-sm hover-lift p-4 text-center"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-stethoscope fa-2x"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Outpatient Services (OPD)</h4>
+              <p class="text-muted">
+                Comprehensive diagnostic and therapeutic services for patients
+                who do not require hospitalization. We offer flexible scheduling
+                to minimize wait times and ensure you get the care you need.
+              </p>
+            </div>
+          </div>
+
+          <!-- Consultations -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div
+              class="card h-100 border-0 shadow-sm hover-lift p-4 text-center"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-user-md fa-2x"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Medical Consultations</h4>
+              <p class="text-muted">
+                Schedule private consultations with our experienced general
+                practitioners and specialists. We take the time to listen to
+                your concerns and develop personalized treatment plans.
+              </p>
+            </div>
+          </div>
+
+          <!-- Referrals -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div
+              class="card h-100 border-0 shadow-sm hover-lift p-4 text-center"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-network-wired fa-2x"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Referral Services</h4>
+              <p class="text-muted">
+                When highly specialized care is needed, our Referral Services
+                ensure seamless coordination with top-tier specialists and
+                partner institutions, ensuring continuity of care.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inpatient Services (IPD) -->
+    <section class="py-6 section-bg">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Left Column: Features -->
+          <div class="col-lg-7 mb-5 mb-lg-0" data-aos="fade-right">
+            <h6 class="text-aqua fw-bold text-uppercase ls-1">
+              Inpatient Care
+            </h6>
+            <h2 class="fw-bold mb-4 display-5">
+              Advanced Treatments <br />Compassionate Care
+            </h2>
+            <p class="text-muted mb-5">
+              We provide a healing environment where medical expertise meets
+              personalized attention. Our inpatient facilities are designed to
+              ensure your comfort and swift recovery.
+            </p>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="feature-item">
+                  <div class="feature-icon">
+                    <i class="fas fa-user-nurse"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-1">24/7 Nursing</h5>
+                    <p class="text-muted small mb-0">
+                      Round-the-clock monitoring by expert nurses.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="feature-item">
+                  <div class="feature-icon">
+                    <i class="fas fa-bed"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-1">Private Wards</h5>
+                    <p class="text-muted small mb-0">
+                      Comfortable, private spaces for recovery.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="feature-item">
+                  <div class="feature-icon">
+                    <i class="fas fa-utensils"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-1">Nutritional Care</h5>
+                    <p class="text-muted small mb-0">
+                      Personalized meal plans for healing.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="feature-item">
+                  <div class="feature-icon">
+                    <i class="fas fa-stethoscope"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-1">Specialist Access</h5>
+                    <p class="text-muted small mb-0">
+                      Direct daily rounds by consultants.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Promo Card -->
+          <div class="col-lg-5 ps-lg-5" data-aos="fade-left">
+            <div class="promo-card shadow-lg">
+              <div class="promo-icon-wrapper">
+                <i class="fas fa-star fa-2x text-white"></i>
+              </div>
+              <h3 class="fw-bold mb-3">Begin Your Journey to Recovery</h3>
+              <p class="text-white-50 mb-4">
+                Experience world-class care in a serene environment. We are here
+                to support you every step of the way.
+              </p>
+              <a
+                href="index.html#contact"
+                class="btn btn-aqua rounded-pill px-5 py-2 fw-bold glow-effect"
+                >Book Admission <i class="fas fa-arrow-right ms-2"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dental Care Section -->
+    <section class="py-6 section-bg position-relative overflow-hidden">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <!-- Top Row: Image | Content -->
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="position-relative">
+              <img loading="lazy" decoding="async"
+                src="img/Services/dental.jpg"
+                class="img-fluid rounded-4 shadow-lg w-100 object-fit-cover"
+                style="height: 500px;"
+                alt="Dental Care"
+              />
+              <!-- Decorator dot -->
+              <div class="position-absolute top-50 start-50 translate-middle">
+                 <div class="pulsing-dot"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6" data-aos="fade-left">
+            <h6 class="text-aqua fw-bold text-uppercase mb-2">
+              <i class="fas fa-tooth me-2"></i>Dental Care
+            </h6>
+            <h2 class="display-5 fw-bold mb-4">
+              Experience the Future of <br>
+              <span class="text-aqua">Dental Excellence</span>
+            </h2>
+            <p class="text-muted lead mb-4">
+              Our state-of-the-art dental clinic offers comprehensive oral healthcare services. 
+              From routine cleanings to advanced cosmetic dentistry, our expert team ensures 
+              your smile is healthy, bright, and beautiful using the latest technology.
+            </p>
+            <a href="index.html#contact" class="btn btn-aqua rounded-pill px-5 py-3 fw-bold glow-effect shadow-sm hover-scale">
+              Book Appointment <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Stats -->
+        <div class="row mt-4">
+           <div class="col-lg-12" data-aos="fade-up">
+              <div class="bg-card p-5 rounded-4 shadow-sm border-start border-5 border-aqua h-100 d-flex flex-wrap align-items-center justify-content-around gap-4">
+                  <div class="text-center">
+                    <h2 class="fw-bold display-5 mb-0">15+</h2>
+                    <p class="text-muted text-uppercase small ls-1 mb-0">Years Experience</p>
+                  </div>
+                  <div class="vr opacity-25 d-none d-md-block" style="height: 60px;"></div>
+                  <div class="text-center">
+                    <h2 class="fw-bold display-5 mb-0">4k+</h2>
+                    <p class="text-muted text-uppercase small ls-1 mb-0">Happy Patients</p>
+                  </div>
+                  <div class="vr opacity-25 d-none d-md-block" style="height: 60px;"></div>
+                  <div class="text-center">
+                    <h2 class="fw-bold display-5 mb-0">20+</h2>
+                    <p class="text-muted text-uppercase small ls-1 mb-0">Expert Dentists</p>
+                  </div>
+              </div>
+           </div>
+        </div>
+      </div>
+
+    <!-- NICU Section -->
+    <section class="py-6">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 order-lg-2 mb-5 mb-lg-0" data-aos="fade-left">
+            <img loading="lazy" decoding="async"
+              src="img/Incubator/IMG-20260105-WA0070.jpg"
+              onerror="this.src = 'https://placehold.co/600x400?text=NICU'"
+              class="img-fluid rounded-4 shadow-lg about-img"
+              alt="NICU"
+            />
+          </div>
+          <div class="col-lg-6 order-lg-1 pe-lg-5" data-aos="fade-right">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="icon-box bg-aqua text-white rounded-circle p-2">
+                <i class="fas fa-baby"></i>
+              </div>
+              <h6 class="text-aqua fw-bold text-uppercase mb-0">
+                Specialized Care
+              </h6>
+            </div>
+            <h2 class="fw-bold mb-4 display-6">
+              Neonatal Intensive Care (NICU)
+            </h2>
+            <p class="text-muted mb-4">
+              Our Neonatal Intensive Care Unit is a sanctuary for our tiniest
+              patients. Equipped with advanced incubators and monitoring
+              systems, we provide specialized care for premature and critically
+              ill newborns, ensuring they get the best start in life.
+            </p>
+            <a href="index.html#contact" class="btn btn-outline-aqua rounded-pill px-4 glow-effect"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day Surgery / Minor Procedures - Bento Grid Design -->
+    <section class="py-6 section-bento position-relative overflow-hidden">
+      <div class="container position-relative z-2">
+        <div class="row g-4 align-items-stretch">
+          
+          <!-- Left Column: Main Hero Card -->
+          <div class="col-lg-5" data-aos="fade-right">
+            <div class="bento-card-main h-100 p-5 rounded-5 d-flex flex-column justify-content-center text-white position-relative overflow-hidden shadow-lg">
+              <div class="bento-overlay"></div>
+              <div class="position-relative z-2">
+                <span class="badge bg-white text-aqua fw-bold mb-3 px-3 py-2 rounded-pill shadow-sm">Advanced Care</span>
+                <h2 class="display-5 fw-bold mb-4">Day Surgery &amp; Minor Procedures</h2>
+                <p class="text-white-80 lead mb-5">
+                  Experience rapid recovery with our minimally invasive surgical techniques. 
+                  Quality care that gets you back to your life faster.
+                </p>
+                <a href="index.html#contact" class="btn btn-aqua text-white rounded-pill px-5 py-3 fw-bold glow-effect shadow-lg hover-scale">
+                   Book Consultation <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Feature Mosaic -->
+          <div class="col-lg-7">
+            <div class="row g-4 h-100">
+              
+              <!-- Top Wide Card -->
+              <div class="col-12" data-aos="fade-left" data-aos-delay="100">
+                <div class="bento-card-feature card-glass h-100 p-4 rounded-4 d-flex align-items-center shadow-sm">
+                  <div class="icon-box-xl bg-aqua-soft text-aqua rounded-4 me-4 d-flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="fas fa-clock fa-2x"></i>
+                  </div>
+                  <div>
+                    <h4 class="fw-bold mb-2 text-dark-theme">Same-Day Recovery</h4>
+                    <p class="text-muted mb-0">Most procedures allow you to return home the very same day, minimizing hospital stay disruption.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Split Cards -->
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="bento-card-feature card-aqua-gradient h-100 p-4 rounded-4 text-white shadow-lg text-center d-flex flex-column justify-content-center">
+                  <div class="mb-3">
+                    <i class="fas fa-microscope fa-3x text-white-80"></i>
+                  </div>
+                  <h4 class="fw-bold mb-2">Minimally Invasive</h4>
+                  <p class="text-white-80 small mb-0">Smaller scars, less pain, faster healing.</p>
+                </div>
+              </div>
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="bento-card-feature card-outline h-100 p-4 rounded-4 d-flex flex-column justify-content-center text-center shadow-sm">
+                  <div class="mb-3 text-aqua">
+                    <i class="fas fa-user-shield fa-3x"></i>
+                  </div>
+                  <h4 class="fw-bold mb-2 text-dark-theme">Expert Safety</h4>
+                  <p class="text-muted small mb-0">Certified specialists in modern theaters.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ADVANCED DIAGNOSTIC SCIENCES SECTION
+         Blood Banking | Hormonal Assay | Viral Load
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="py-6 position-relative overflow-hidden" id="advanced-diagnostics">
+
+      <!-- Decorative ambient glows -->
+      <div class="position-absolute" style="top:-120px;left:-120px;width:550px;height:550px;background:radial-gradient(circle,rgba(0,200,150,0.07) 0%,transparent 70%);pointer-events:none;z-index:0;"></div>
+      <div class="position-absolute" style="bottom:-100px;right:-100px;width:420px;height:420px;background:radial-gradient(circle,rgba(0,200,150,0.09) 0%,transparent 70%);pointer-events:none;z-index:0;"></div>
+
+      <div class="container position-relative" style="z-index:2;">
+
+        <!-- Section Header -->
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="badge bg-aqua-soft text-aqua px-3 py-2 rounded-pill mb-3 d-inline-block fw-bold" style="letter-spacing:2px;font-size:0.75rem;">
+            <i class="fas fa-flask me-2"></i>ADVANCED DIAGNOSTICS
+          </span>
+          <h2 class="display-5 fw-bold mb-3">
+            Where Science Meets <span class="text-aqua">Precision</span>
+          </h2>
+          <p class="text-muted mx-auto" style="max-width:620px;font-size:1.05rem;line-height:1.85;">
+            Panraf Hospital's diagnostic laboratory is equipped with state-of-the-art technology and staffed by expert biomedical scientists — delivering results you can trust when it matters most.
+          </p>
+          <div class="divider mx-auto mt-4" style="background:var(--color-aqua);"></div>
+        </div>
+
+        <!-- Three Service Cards -->
+        <div class="row g-4 align-items-stretch">
+
+          <!-- ── Card 1: Blood Banking ── -->
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="h-100 rounded-4 overflow-hidden shadow-lg" style="border:1px solid rgba(0,200,150,0.18);background:var(--bg-card);">
+              <div style="height:4px;background:linear-gradient(90deg,var(--color-aqua),rgba(0,200,150,0.1));"></div>
+              <div class="p-4 p-lg-5 d-flex flex-column h-100">
+
+                <!-- Icon with pulse ring -->
+                <div class="mb-4 position-relative d-inline-block" style="width:80px;height:80px;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle w-100 h-100" style="background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.25);">
+                    <i class="fas fa-tint fa-2x text-aqua"></i>
+                  </div>
+                  <div class="position-absolute top-50 start-50 rounded-circle" style="width:90px;height:90px;border:1.5px solid rgba(0,200,150,0.3);animation:pulse-ring 2.5s ease-out infinite;"></div>
+                </div>
+
+                <span class="badge rounded-pill px-3 py-1 mb-3 align-self-start" style="background:rgba(0,200,150,0.08);color:var(--color-aqua);font-size:0.7rem;letter-spacing:1px;border:1px solid rgba(0,200,150,0.18);">TRANSFUSION MEDICINE</span>
+                <h3 class="fw-bold mb-3" style="font-size:1.5rem;">Blood Banking</h3>
+
+                <p class="text-muted mb-4" style="line-height:1.9;">
+                  Our Blood Bank is one of the region's most trusted repositories of safe blood products. We maintain strict <strong>WHO-compliant screening protocols</strong> — testing every unit for HIV, Hepatitis B &amp; C, Syphilis, and Malaria before it ever reaches a patient. With 24/7 availability and a comprehensive inventory covering all blood groups, we stand ready for elective surgeries, emergency transfusions, and critical care at a moment's notice.<br><br>
+                  <strong class="text-aqua">The right blood. The right patient. Every time.</strong>
+                </p>
+
+                <ul class="list-unstyled mb-4" style="display:flex;flex-direction:column;gap:0.65rem;">
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Full cross-matching &amp; compatibility testing
+                  </li>
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Voluntary blood donor recruitment &amp; retention programs
+                  </li>
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Packed red cells, platelets &amp; fresh frozen plasma (FFP)
+                  </li>
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Regulated cold-chain storage &amp; inventory management
+                  </li>
+                </ul>
+
+                <a href="index.html#contact" class="btn btn-aqua rounded-pill px-4 glow-effect fw-bold mt-auto align-self-start">
+                  Enquire About Blood Services <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Card 2: Hormonal Assay ── -->
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="h-100 rounded-4 overflow-hidden shadow-lg" style="border:1px solid rgba(0,200,150,0.18);background:var(--bg-card);">
+              <div style="height:4px;background:linear-gradient(90deg,var(--color-aqua),#4db6ac,rgba(0,200,150,0.1));"></div>
+              <div class="p-4 p-lg-5 d-flex flex-column h-100">
+
+                <div class="mb-4 position-relative d-inline-block" style="width:80px;height:80px;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle w-100 h-100" style="background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.25);">
+                    <i class="fas fa-wave-square fa-2x text-aqua"></i>
+                  </div>
+                  <div class="position-absolute top-50 start-50 rounded-circle" style="width:90px;height:90px;border:1.5px solid rgba(0,200,150,0.3);animation:pulse-ring 2.5s ease-out 0.8s infinite;"></div>
+                </div>
+
+                <span class="badge rounded-pill px-3 py-1 mb-3 align-self-start" style="background:rgba(0,200,150,0.08);color:var(--color-aqua);font-size:0.7rem;letter-spacing:1px;border:1px solid rgba(0,200,150,0.18);">ENDOCRINOLOGY</span>
+                <h3 class="fw-bold mb-3" style="font-size:1.5rem;">Hormonal Assay</h3>
+
+                <p class="text-muted mb-4" style="line-height:1.9;">
+                  Hormones are the body's invisible messengers — and when they fall out of balance, the effects ripple across every system. Our Hormonal Assay laboratory uses <strong>advanced immunoassay analyzers</strong> to deliver precise quantification of a comprehensive panel of hormones. Whether investigating thyroid dysfunction, reproductive disorders, adrenal conditions, or metabolic imbalances, our results give clinicians the clarity they need to diagnose accurately and treat decisively.<br><br>
+                  <strong class="text-aqua">Science-driven clarity for your body's most complex signals.</strong>
+                </p>
+
+                <ul class="list-unstyled mb-4" style="display:flex;flex-direction:column;gap:0.65rem;">
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Thyroid panel: TSH, Free T3, Free T4, Anti-TPO
+                  </li>
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Reproductive hormones: FSH, LH, Prolactin, Testosterone, Oestradiol
+                  </li>
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Cortisol, ACTH &amp; adrenal function profiles
+                  </li>
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Fasting insulin, C-peptide &amp; diabetes hormonal panels
+                  </li>
+                </ul>
+
+                <a href="index.html#contact" class="btn btn-aqua rounded-pill px-4 glow-effect fw-bold mt-auto align-self-start">
+                  Request Hormonal Testing <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Card 3: Viral Load ── -->
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="h-100 rounded-4 overflow-hidden shadow-lg" style="border:1px solid rgba(0,200,150,0.18);background:var(--bg-card);">
+              <div style="height:4px;background:linear-gradient(90deg,#4db6ac,var(--color-aqua));"></div>
+              <div class="p-4 p-lg-5 d-flex flex-column h-100">
+
+                <div class="mb-4 position-relative d-inline-block" style="width:80px;height:80px;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle w-100 h-100" style="background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.25);">
+                    <i class="fas fa-dna fa-2x text-aqua"></i>
+                  </div>
+                  <div class="position-absolute top-50 start-50 rounded-circle" style="width:90px;height:90px;border:1.5px solid rgba(0,200,150,0.3);animation:pulse-ring 2.5s ease-out 1.6s infinite;"></div>
+                </div>
+
+                <span class="badge rounded-pill px-3 py-1 mb-3 align-self-start" style="background:rgba(0,200,150,0.08);color:var(--color-aqua);font-size:0.7rem;letter-spacing:1px;border:1px solid rgba(0,200,150,0.18);">MOLECULAR VIROLOGY</span>
+                <h3 class="fw-bold mb-3" style="font-size:1.5rem;">Viral Load Testing</h3>
+
+                <p class="text-muted mb-4" style="line-height:1.9;">
+                  For patients managing chronic viral infections, a viral load result is not just a number — it is a lifeline. Using <strong>PCR (Polymerase Chain Reaction)</strong> technology, we precisely quantify the concentration of Hepatitis B, Hepatitis C, and HIV viruses in the bloodstream. These results are essential for staging disease, determining when to begin therapy, and confirming the effectiveness of ongoing treatment regimens — all conducted with the utmost confidentiality and compassion.<br><br>
+                  <strong class="text-aqua">Because managing a virus begins with truly understanding it.</strong>
+                </p>
+
+                <ul class="list-unstyled mb-4" style="display:flex;flex-direction:column;gap:0.65rem;">
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    HIV-1 &amp; HIV-2 quantitative viral load (PCR)
+                  </li>
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Hepatitis B (HBV-DNA) quantification &amp; genotyping
+                  </li>
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Hepatitis C (HCV-RNA) viral load &amp; treatment monitoring
+                  </li>
+                  <li class="d-flex align-items-start gap-2 text-muted small">
+                    <i class="fas fa-check-circle text-aqua mt-1 flex-shrink-0"></i>
+                    Strict medical confidentiality &amp; counselling support
+                  </li>
+                </ul>
+
+                <a href="index.html#contact" class="btn btn-aqua rounded-pill px-4 glow-effect fw-bold mt-auto align-self-start">
+                  Book Viral Load Test <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /row -->
+
+        <!-- Quality Assurance Ribbon -->
+        <div class="mt-5" data-aos="fade-up" data-aos-delay="400">
+          <div class="rounded-4 p-4 px-lg-5 d-flex flex-wrap align-items-center justify-content-between gap-4" style="background:linear-gradient(135deg,rgba(0,200,150,0.07),rgba(0,200,150,0.02));border:1px solid rgba(0,200,150,0.15);">
+            <div class="d-flex align-items-center gap-3">
+              <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(0,200,150,0.1);">
+                <i class="fas fa-shield-alt text-aqua"></i>
+              </div>
+              <div>
+                <h6 class="fw-bold mb-0">Accredited &amp; Quality-Assured</h6>
+                <p class="text-muted small mb-0">All tests run under ISO-compliant protocols with certified quality controls.</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(0,200,150,0.1);">
+                <i class="fas fa-clock text-aqua"></i>
+              </div>
+              <div>
+                <h6 class="fw-bold mb-0">Rapid Turnaround Times</h6>
+                <p class="text-muted small mb-0">Most routine diagnostics available same-day or within 24 hours.</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(0,200,150,0.1);">
+                <i class="fas fa-lock text-aqua"></i>
+              </div>
+              <div>
+                <h6 class="fw-bold mb-0">Complete Confidentiality</h6>
+                <p class="text-muted small mb-0">Your results &amp; health data are protected with strict medical privacy protocols.</p>
+              </div>
+            </div>
+            <a href="departments/laboratory.html" class="btn btn-outline-aqua rounded-pill px-4 glow-effect fw-bold flex-shrink-0">
+              Full Lab Profile <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-5 bg-dark text-white text-center">
+      <div class="container">
+        <h2 class="fw-bold mb-3">Ready to Prioritize Your Health?</h2>
+        <p class="text-muted mb-4">
+          Book an appointment with our specialists today.
+        </p>
+        <a
+          href="index.html#contact"
+          class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect"
+          >Book Appointment</a
+        >
+      </div>
+    </section>
+
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+          <img src="img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

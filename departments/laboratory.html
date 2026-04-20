@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratory Department | Panraf Hospital</title>
+    <link rel="preload" as="image" href="../img/Lab/IMG-20250910-WA0016.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      :root {
+        --dept-base: #0D1B2A;
+        --dept-card: #112233;
+        --dept-accent: #00C896;
+        --dept-data: #4fd1c5; /* Secondary data/science color */
+      }
+      
+      h1, h2, h3, .dept-title, .data-font {
+        font-family: 'Outfit', sans-serif;
+      }
+
+      /* Hex Grid Background Motif */
+      .hex-bg {
+        background-color: var(--dept-base);
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.923' viewBox='0 0 60 103.923' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.923L0 86.6025V51.9615L30 34.641L60 51.9615V86.6025L30 103.923ZM30 101.036L57.5 85.1585V53.4045L30 37.527L2.5 53.4045V85.1585L30 101.036ZM30 51.9615L0 34.641V0L30 -17.3205L60 0V34.641L30 51.9615ZM30 49.074L57.5 33.1965V1.4425L30 -14.435L2.5 1.4425V33.1965L30 49.074Z' fill='%2300c896' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      }
+
+      /* Hero Diagonal Clip & Particle BG */
+      .hero-diagonal {
+        position: relative;
+        height: 100vh;
+        min-height: 600px;
+        background: url("../img/Lab/IMG-20250910-WA0016.jpg") center/cover no-repeat;
+        background-attachment: fixed;
+        clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+      .hero-overlay-gradient {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(90deg, rgba(13, 27, 42, 0.95) 0%, rgba(0, 200, 150, 0.3) 100%);
+        z-index: 1;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--dept-accent);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--dept-data);
+        animation: float-up linear infinite;
+        opacity: 0;
+        z-index: 2;
+      }
+
+      @keyframes float-up {
+        0% { transform: translateY(100vh) scale(0); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; transform: translateY(-10vh) scale(1); }
+        100% { opacity: 0; transform: translateY(-20vh) scale(0.5); }
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+      }
+
+      .hero-card {
+        background: rgba(13, 27, 42, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 200, 150, 0.3);
+        padding: 3.5rem;
+        border-radius: 1.5rem;
+        border-left: 5px solid var(--dept-accent);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Stats U3: Radial SVG Gauges */
+      .radial-gauge {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        margin: 0 auto;
+      }
+      .radial-bg {
+        fill: none;
+        stroke: #2a3c4f;
+        stroke-width: 8;
+      }
+      .radial-progress {
+        fill: none;
+        stroke: var(--dept-accent);
+        stroke-width: 8;
+        stroke-linecap: round;
+        stroke-dasharray: 440;
+        stroke-dashoffset: 440;
+        transition: stroke-dashoffset 2s ease-out;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+      }
+      .gauge-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        text-align: center;
+        width: 100%;
+      }
+      .gauge-text h4 { margin: 0; font-size: 2rem; }
+      .gauge-text span { font-size: 0.8rem; color: var(--dept-data); text-transform: uppercase; letter-spacing: 1px;}
+      
+      /* Network Data Box */
+      .data-box {
+        background: var(--dept-card);
+        border: 1px solid rgba(79, 209, 197, 0.2);
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .data-box::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 2px;
+        background: linear-gradient(90deg, transparent, var(--dept-accent), transparent);
+      }
+      .data-box:hover::after {
+        animation: scanline 2s linear infinite;
+      }
+      @keyframes scanline {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+      
+      .terminal-code {
+        color: var(--dept-data);
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body class="pb-0">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- S1: Hero Section -->
+    <header class="hero-diagonal w-100 m-0 p-0" id="particle-container">
+      <div class="hero-overlay-gradient"></div>
+      <div class="container position-relative z-3">
+        <div class="row align-items-center">
+          <div class="col-lg-7" data-aos="fade-right" data-aos-duration="1000">
+             <div class="hero-card">
+                <span class="badge bg-aqua-light text-aqua mb-3 px-3 py-2 rounded-pill shadow-sm" style="border: 1px solid rgba(0,200,150,0.2);"><i class="fas fa-microscope me-1"></i> Advanced Diagnostics Center</span>
+                <div class="data-font text-white-50 mb-2 small">> SYS.DEPT.LABORATORY_</div>
+                <h1 class="display-3 dept-title text-white mb-3 fw-bold">Precision Meets <span class="text-aqua">Pathology</span></h1>
+                <p class="text-white-50 mb-5" style="max-width: 480px; font-size: 1.1rem; line-height: 1.7;">
+                  Equipped with state-of-the-art automated analyzers, our laboratory ensures rapid, pinpoint accurate diagnostics to guide critical patient treatment plans effectively.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                   <a href="../index.html#contact" class="btn btn-aqua rounded-pill px-4 py-3 glow-effect fw-bold">Initialize Request <i class="fas fa-arrow-right ms-2"></i></a>
+                   <a href="#gauge-section" class="btn btn-outline-light rounded-pill px-4 py-3 text-aqua glow-effect fw-bold">View Lab Metrics</a>
+                </div>
+             </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- S2: Diagnostic Services -->
+    <section class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Services</h6>
+          <h2 class="display-6 fw-bold">Analytical Capabilities</h2>
+          <div class="divider mx-auto mt-3 bg-aqua"></div>
+        </div>
+        
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100 border-0 shadow-sm hover-lift text-center p-4">
+              <div class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px">
+                <i class="fas fa-dna fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Molecular Genetics</h5>
+              <p class="text-muted small mb-0">DNA/RNA sequencing, infectious disease PCR panels, and genomic profiling.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 border-0 shadow-sm hover-lift text-center p-4">
+              <div class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px">
+                <i class="fas fa-microscope fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Pathology</h5>
+              <p class="text-muted small mb-0">Comprehensive tissue analysis, cytology, and detailed biopsy examinations.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card h-100 border-0 shadow-sm hover-lift text-center p-4">
+              <div class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px">
+                <i class="fas fa-vial fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Clinical Chemistry</h5>
+              <p class="text-muted small mb-0">Automated blood chemistry, toxicology screening, and metabolic tracking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Metrics -->
+    <section class="py-6 section-bg" id="gauge-section">
+      <div class="container">
+        <div class="card border-0 shadow-sm rounded-4 p-5">
+          <div class="row align-items-center">
+            <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-right">
+              <h6 class="text-aqua fw-bold text-uppercase ls-1">Performance</h6>
+              <h2 class="display-6 fw-bold">Lab Metrics</h2>
+              <p class="text-muted mt-3">Statistical output of our diagnostic accuracy and speed benchmarks.</p>
+            </div>
+            <div class="col-lg-8">
+            <div class="row text-center g-4">
+              <div class="col-sm-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="p-3">
+                  <h2 class="display-4 fw-bold text-aqua mb-2">99.9%</h2>
+                  <h6 class="fw-bold text-uppercase text-muted">Accuracy</h6>
+                </div>
+              </div>
+              <div class="col-sm-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="p-3">
+                  <h2 class="display-4 fw-bold text-aqua mb-2">15<span class="fs-5">min</span></h2>
+                  <h6 class="fw-bold text-uppercase text-muted">STAT TAT</h6>
+                </div>
+              </div>
+              <div class="col-sm-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="p-3">
+                  <h2 class="display-4 fw-bold text-aqua mb-2">50+</h2>
+                  <h6 class="fw-bold text-uppercase text-muted">Panels</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Process Workflow -->
+    <section class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Protocol</h6>
+          <h2 class="display-6 fw-bold">Specimen Workflow</h2>
+          <div class="divider mx-auto mt-3"></div>
+        </div>
+        
+        <div class="row text-center position-relative">
+          <!-- decorative connecting line -->
+          <div class="d-none d-lg-block w-75 position-absolute top-50 start-50 translate-middle border-top border-2" style="border-color: var(--bs-border-color) !important; z-index:0;"></div>
+          
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card border-0 shadow-sm rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center position-relative" style="width: 80px; height: 80px; z-index: 1;">
+              <i class="fas fa-file-prescription text-aqua fa-2x"></i>
+            </div>
+            <h5 class="fw-bold">1. Order</h5>
+            <p class="text-muted small">Digital physician requisition.</p>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card border-0 shadow-sm rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center position-relative" style="width: 80px; height: 80px; z-index: 1;">
+              <i class="fas fa-syringe text-aqua fa-2x"></i>
+            </div>
+            <h5 class="fw-bold">2. Collection</h5>
+            <p class="text-muted small">Barcoded specimen extraction.</p>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card border-0 shadow-sm rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center position-relative" style="width: 80px; height: 80px; z-index: 1;">
+              <i class="fas fa-cogs text-aqua fa-2x"></i>
+            </div>
+            <h5 class="fw-bold">3. Analysis</h5>
+            <p class="text-muted small">Automated multi-stage processing.</p>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+            <div class="card border-0 shadow-sm rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center position-relative" style="width: 80px; height: 80px; z-index: 1;">
+
+              <i class="fas fa-laptop-medical text-aqua fa-2x"></i>
+            </div>
+            <h5 class="fw-bold">4. Result</h5>
+            <p class="text-muted small">LIMS integrated reporting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Molecular Lab Section -->
+    <section class="py-6 position-relative w-100 overflow-hidden" id="molecular-lab">
+      <!-- Background elements -->
+      <div class="position-absolute w-100 h-100 top-0 start-0" style="background: linear-gradient(135deg, var(--dept-base), #050a12);"></div>
+      <div class="position-absolute w-100 h-100 top-0 start-0 hex-bg" style="opacity: 0.3;"></div>
+      
+      <!-- Subtle scanning line effect over background -->
+      <div class="position-absolute w-100 h-100 top-0 start-0" style="background: linear-gradient(to bottom, transparent 50%, rgba(0,200,150,0.02) 51%, transparent 51%); background-size: 100% 4px; pointer-events: none;"></div>
+      
+      <div class="container position-relative z-2">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5" data-aos="fade-right">
+            <span class="badge bg-aqua-soft text-aqua mb-3 px-3 py-2 rounded-pill shadow-sm" style="border: 1px solid rgba(0,200,150,0.2); letter-spacing: 1px;"><i class="fas fa-dna me-2"></i> GENOMIC INTELLIGENCE</span>
+            <h2 class="display-4 dept-title text-white fw-bold mb-4">Molecular &amp; <span class="text-aqua">Genomic Lab</span></h2>
+            <p class="text-white-50 mb-4" style="line-height: 1.8; font-size: 1.1rem;">
+              Step into the future of precision medicine. Our advanced Molecular Laboratory maps the unseen, utilizing cutting-edge Polymerase Chain Reaction (PCR) and Next-Generation Sequencing (NGS) technologies to decode health at the cellular level.
+            </p>
+            <div class="data-box rounded-4 mb-5 shadow-lg">
+               <div class="terminal-code">
+> INITIALIZING THERMAL CYCLER...
+> TARGET_AMPLIFICATION : 100%
+> DETECTING PATHOGEN_DNA : [OK]
+> REAL_TIME_ANALYSIS   : OPTIMAL
+> STATUS: <span class="text-white">AWAITING REVIEW</span>
+               </div>
+            </div>
+            <a href="../index.html#contact" class="btn btn-aqua rounded-pill px-5 py-3 glow-effect fw-bold shadow-lg text-white">Request Molecular Profile <i class="fas fa-arrow-right ms-2"></i></a>
+          </div>
+          
+          <div class="col-lg-7" data-aos="fade-left">
+            <div class="row g-4">
+              <div class="col-md-6 mt-md-5">
+                 <!-- Card 1 -->
+                 <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 hover-lift h-100 shadow-sm" style="backdrop-filter: blur(10px); background: rgba(13, 27, 42, 0.7) !important;">
+                   <div class="icon-box-lg text-aqua mb-4">
+                     <i class="fas fa-viruses fa-3x"></i>
+                   </div>
+                   <h4 class="text-white fw-bold mb-3">Infectious Disease Panels</h4>
+                   <p class="text-white-50 small mb-0" style="line-height: 1.6;">Rapid detection and exact quantification of viral loads including Hepatitis B/C, HIV, HPV, and emerging pathogens with 99.9% specificity.</p>
+                 </div>
+              </div>
+              <div class="col-md-6">
+                 <!-- Card 2 -->
+                 <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 hover-lift h-100 shadow-sm" style="backdrop-filter: blur(10px); background: rgba(13, 27, 42, 0.7) !important;">
+                   <div class="icon-box-lg text-aqua mb-4">
+                     <i class="fas fa-fingerprint fa-3x"></i>
+                   </div>
+                   <h4 class="text-white fw-bold mb-3">Genetic Screening</h4>
+                   <p class="text-white-50 small mb-0" style="line-height: 1.6;">Comprehensive hereditary risk assessments, pharmacogenomics, and non-invasive prenatal screening (NIPT) for informed clinical decisions.</p>
+                 </div>
+              </div>
+              <div class="col-md-6 offset-md-3">
+                 <!-- Card 3 -->
+                 <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 hover-lift h-100 shadow-lg" style="backdrop-filter: blur(10px); background: rgba(0, 200, 150, 0.05) !important; border-color: rgba(0, 200, 150, 0.2) !important;">
+                   <div class="d-flex justify-content-between align-items-start mb-4">
+                     <div class="icon-box-lg text-white">
+                       <i class="fas fa-microscope fa-3x"></i>
+                     </div>
+                     <span class="badge" style="background: var(--dept-data); color: var(--dept-base);">STAT READY</span>
+                   </div>
+                   <h4 class="text-white fw-bold mb-3">Tumor Profiling</h4>
+                   <p class="text-white-50 small mb-0" style="line-height: 1.6;">Targeted oncological sequencing to identify actionable somatic mutations, actively guiding personalized oncology treatments.</p>
+                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: CTA -->
+    <section id="contact" class="py-5 bg-aqua text-white text-center">
+      <div class="container">
+        <div class="py-4">
+          <h2 class="display-6 fw-bold mb-3">Ready to Process</h2>
+          <p class="text-white-50 mb-4 fs-5 w-md-50 mx-auto">Submit requisitions or contact the lab director for specialized panels.</p>
+          <a href="../index.html#contact" class="btn btn-aqua rounded-pill px-5 py-3 fw-bold glow-effect">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script>
+      // Particle generator
+      document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('particle-container');
+        for(let i=0; i<30; i++) {
+          let p = document.createElement('div');
+          p.className = 'particle';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+          p.style.animationDelay = (Math.random() * 2) + 's';
+          container.appendChild(p);
+        }
+
+        // Radial Gauge Animation Observer
+        const gauges = document.querySelectorAll('.radial-progress');
+        let gaugesAnimated = false;
+
+        const animateGauges = () => {
+          gauges.forEach(gauge => {
+            let target = parseFloat(gauge.getAttribute('data-target'));
+            let circumference = 440; // 2 * pi * r (70) roughly 439.8
+            // map target (assuming out of 100 max) to offset
+            let offset = circumference - (target / 100) * circumference;
+            // for the 15m STAT TAT, it's not a percentage but a numeric value. We'll simulate 85% full.
+            if(target === 15) offset = circumference - (0.85 * circumference);
+            
+            gauge.style.strokeDashoffset = offset;
+          });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          if(entries[0].isIntersecting && !gaugesAnimated) {
+            animateGauges();
+            gaugesAnimated = true;
+          }
+        }, { threshold: 0.5 });
+
+        const section = document.getElementById('gauge-section');
+        if(section) observer.observe(section);
+      });
+    </script>
+  </body>
+</html>

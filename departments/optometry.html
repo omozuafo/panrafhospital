@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Optometry Department | Panraf Hospital</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      :root {
+        --dept-base: #0D1B2A;
+        --dept-card: #112233;
+        --dept-accent: #00C896;
+        --dept-optic: #00BFFF; /* Bright cyan optical clarity */
+      }
+      
+      .hero-full-bleed {
+        position: relative;
+        height: 100vh;
+        min-height: 600px;
+        background: url('../img/optometry/eyes1.jpg') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .hero-full-bleed::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle, rgba(13,27,42,0.6) 0%, rgba(13,27,42,0.85) 100%);
+      }
+
+      .text-optic { color: var(--dept-optic); }
+      .bg-optic { background-color: var(--dept-optic); }
+      .btn-optic {
+        background: var(--dept-optic);
+        color: var(--dept-base) !important;
+        font-weight: bold;
+      }
+      .btn-optic:hover {
+        background: white;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- S1: Hero Section Full Bleed with Text Overlay -->
+    <header class="hero-full-bleed">
+      <div class="container position-relative z-2" data-aos="zoom-in" data-aos-duration="1000">
+         <div class="row">
+           <div class="col-lg-8">
+             <span class="badge border border-info text-optic px-3 py-2 rounded-pill mb-4" style="background: rgba(0, 191, 255, 0.1);">VISION & OPTICS</span>
+             <h1 class="display-3 fw-bold text-white mb-4">See The World In <br/><span class="text-optic text-opacity-75">Perfect Clarity.</span></h1>
+             <p class="lead text-white-50 mb-5 text-start" style="max-width: 600px; font-weight: 300;">
+               Comprehensive eye exams, advanced diagnostic imaging, and personalized treatment plans to protect your most vital sense.
+             </p>
+             <div class="d-flex gap-3">
+               <a href="../index.html#contact" class="btn btn-aqua rounded-pill px-5 py-3 glow-effect fw-bold focus-ring">
+                 Book an Eye Test
+               </a>
+             </div>
+           </div>
+         </div>
+      </div>
+    </header>
+
+    <!-- S2: Vision Services -->
+    <section class="py-6 section-bg">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5" data-aos="fade-right">
+            <div class="position-relative">
+              <img loading="lazy" decoding="async" src="../img/optometry/eye3.jpg" alt="Optometry Specializations" class="img-fluid rounded-4 shadow-lg w-100 object-fit-cover" style="min-height: 400px;" />
+              <div class="position-absolute bottom-0 end-0 p-4 m-3 bg-card rounded-4 shadow-sm border border-light-subtle d-none d-sm-block">
+                 <h4 class="fw-bold text-aqua mb-0">Premium</h4>
+                 <p class="text-muted mb-0 small">Optical Care</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7" data-aos="fade-left">
+            <div class="mb-5">
+              <h6 class="text-aqua fw-bold text-uppercase ls-1">Our Specializations</h6>
+              <h2 class="fw-bold display-6">Ocular Expertise</h2>
+              <div class="divider mt-3 mb-4"></div>
+              <p class="text-muted">We provide a wide array of specialized optical services designed to keep your vision sharp and your eyes healthy.</p>
+            </div>
+            
+            <div class="d-flex flex-column gap-4">
+              <!-- Feature 1 -->
+              <div class="card border-0 shadow-sm rounded-4 p-4 hover-lift bg-card">
+                <div class="d-flex align-items-start gap-4">
+                  <div class="icon-box-lg bg-aqua-light text-aqua rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 70px; height: 70px">
+                    <i class="fas fa-eye fa-2x"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-2">Comprehensive Exams</h5>
+                    <p class="text-muted small mb-0">Thorough evaluation of visual acuity, refractive error, and overall eye health using state-of-the-art equipment.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Feature 2 -->
+              <div class="card border-0 shadow-sm rounded-4 p-4 hover-lift bg-card">
+                <div class="d-flex align-items-start gap-4">
+                  <div class="icon-box-lg bg-aqua-light text-aqua rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 70px; height: 70px">
+                    <i class="fas fa-glasses fa-2x"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-2">Prescription Optics</h5>
+                    <p class="text-muted small mb-0">Precise measurements for glasses and contact lenses, ensuring optimal comfort and crystal-clear vision.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Feature 3 -->
+              <div class="card border-0 shadow-sm rounded-4 p-4 hover-lift bg-card">
+                <div class="d-flex align-items-start gap-4">
+                  <div class="icon-box-lg bg-aqua-light text-aqua rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 70px; height: 70px">
+                    <i class="fas fa-microscope fa-2x"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-2">Disease Management</h5>
+                    <p class="text-muted small mb-0">Early detection and treatment of conditions like glaucoma, macular degeneration, and diabetic retinopathy.</p>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Clarity Stats (Comparison Table) -->
+    <section class="py-6 position-relative">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+             <h6 class="text-aqua fw-bold text-uppercase ls-1">Why Choose Us</h6>
+             <h2 class="fw-bold display-6 mb-4">Unparalleled Precision</h2>
+             <p class="text-muted mb-4">We rely on precision engineering and highly skilled optometrists to provide unparalleled accuracy in our diagnoses compared to standard clinics.</p>
+             <ul class="list-unstyled text-muted">
+                <li class="mb-3"><i class="fas fa-check-circle text-aqua me-3"></i> Advanced Retinal Imaging</li>
+                <li class="mb-3"><i class="fas fa-check-circle text-aqua me-3"></i> Topography Scanning</li>
+                <li class="mb-3"><i class="fas fa-check-circle text-aqua me-3"></i> Custom Lens Crafting</li>
+             </ul>
+          </div>
+          <div class="col-lg-7" data-aos="fade-left">
+             <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-card">
+               <div class="table-responsive">
+                 <table class="table table-borderless mb-0 align-middle" style="background: transparent; color: inherit;">
+                   <thead class="bg-aqua-light">
+                     <tr>
+                       <th class="py-3 px-4 text-aqua" style="background: transparent; color: inherit;">Metrics</th>
+                       <th class="py-3 px-4" style="background: transparent; color: inherit;">Standard Clinic</th>
+                       <th class="py-3 px-4" style="background: transparent; color: inherit;">Panraf Hospital</th>
+                     </tr>
+                   </thead>
+                   <tbody style="background: transparent; color: inherit;">
+                     <tr class="border-bottom border-light-subtle" style="background: transparent; color: inherit;">
+                       <td class="py-3 px-4 fw-bold" style="background: transparent; color: inherit;">Diagnostic Accuracy</td>
+                       <td class="py-3 px-4 text-muted" style="background: transparent;">~85%</td>
+                       <td class="py-3 px-4" style="background: transparent; color: inherit;"><strong class="text-aqua">99.9%</strong></td>
+                     </tr>
+                     <tr class="border-bottom border-light-subtle" style="background: transparent; color: inherit;">
+                       <td class="py-3 px-4 fw-bold" style="background: transparent; color: inherit;">Exam Duration</td>
+                       <td class="py-3 px-4 text-muted" style="background: transparent;">15 mins (Rushed)</td>
+                       <td class="py-3 px-4" style="background: transparent; color: inherit;"><strong class="text-aqua">45 mins (Thorough)</strong></td>
+                     </tr>
+                     <tr class="border-bottom border-light-subtle" style="background: transparent; color: inherit;">
+                       <td class="py-3 px-4 fw-bold" style="background: transparent; color: inherit;">Retinal Imaging</td>
+                       <td class="py-3 px-4 text-muted" style="background: transparent;">Standard 2D</td>
+                       <td class="py-3 px-4" style="background: transparent; color: inherit;"><strong class="text-aqua">3D OCT Scans</strong></td>
+                     </tr>
+                     <tr style="background: transparent; color: inherit;">
+                       <td class="py-3 px-4 fw-bold" style="background: transparent; color: inherit;">Lens Dispensing</td>
+                       <td class="py-3 px-4 text-muted" style="background: transparent;">5 - 7 Days</td>
+                       <td class="py-3 px-4" style="background: transparent; color: inherit;"><strong class="text-aqua">24 - 48 Hours</strong></td>
+                     </tr>
+                   </tbody>
+                 </table>
+               </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Test Process -->
+    <section class="py-6 section-bg">
+      <div class="container">
+         <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Patient Journey</h6>
+          <h2 class="fw-bold display-6">The Eye Test Process</h2>
+          <div class="divider mx-auto mt-3"></div>
+        </div>
+        
+        <div class="row pt-4">
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+             <div class="d-flex flex-column align-items-center text-center gap-3">
+                <h1 class="fw-bold text-aqua opacity-50" style="font-size: 4rem; line-height: 0.8;">01</h1>
+                <h4 class="fw-bold">Consultation</h4>
+                <p class="text-muted small">Discussing your vision history and any current discomfort.</p>
+             </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+             <div class="d-flex flex-column align-items-center text-center gap-3">
+                <h1 class="fw-bold text-aqua opacity-50" style="font-size: 4rem; line-height: 0.8;">02</h1>
+                <h4 class="fw-bold">Pre-Screening</h4>
+                <p class="text-muted small">Using auto-refractors and tonometry to gauge basic metrics.</p>
+             </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+             <div class="d-flex flex-column align-items-center text-center gap-3">
+                <h1 class="fw-bold text-aqua opacity-50" style="font-size: 4rem; line-height: 0.8;">03</h1>
+                <h4 class="fw-bold">Exam</h4>
+                <p class="text-muted small">Detailed refraction test and evaluation of internal eye structures.</p>
+             </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+             <div class="d-flex flex-column align-items-center text-center gap-3">
+                <h1 class="fw-bold text-aqua" style="font-size: 4rem; line-height: 0.8;">04</h1>
+                <h4 class="fw-bold">Advice</h4>
+                <p class="text-muted small">Finalizing your optical prescription and reviewing care steps.</p>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: CTA -->
+    <section id="contact" class="py-6 text-center position-relative" style="background: linear-gradient(135deg, var(--color-aqua-dark), var(--color-aqua)); isolation: isolate;">
+      <div style="content:''; position:absolute; top:0;left:0; width:100%;height:100%; background: rgba(0,200,150,0.85); z-index:-1;"></div>
+      <div class="container text-white p-4">
+        <h2 class="display-4 fw-bold mb-4">Focus On Your Health</h2>
+        <p class="lead mb-5 mx-auto text-white" style="max-width: 600px;">
+          Don't wait until your vision deteriorates. Schedule an annual eye examination with our specialists today.
+        </p>
+        <a href="../index.html#contact" class="btn btn-aqua rounded-pill px-5 py-3 glow-effect fw-bold focus-ring shadow-lg">Book Consultation</a>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

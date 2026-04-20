@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panraf Hospital | Advanced Care for Life</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link rel="icon" href="img/logo/logo.png" type="image/png" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+          <img src="img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section d-flex align-items-center">
+      <div class="hero-overlay"></div>
+      <div class="container position-relative z-2">
+        <div class="row">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+            <span
+              class="badge bg-aqua-soft text-aqua mb-3 px-3 py-2 rounded-pill"
+              >Welcome to Panraf Hospital</span
+            >
+            <h1 class="display-3 fw-bold text-white mb-4">
+              World-Class Healthcare <br />You Can Trust.
+            </h1>
+            <p class="lead text-white-50 mb-5 w-75">
+              Dedicated to providing compassionate, superior patient care with
+              state-of-the-art medical technology across Abuja.
+            </p>
+            <div class="d-flex gap-3">
+              <a
+                href="#contact"
+                class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect"
+                >Book Appointment</a
+              >
+              <a
+                href="#departments"
+                class="btn btn-outline-light btn-lg rounded-pill px-5"
+                >Our Services</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Info Strip -->
+    <div
+      class="info-strip py-4 glass-section z-3 position-relative mt-n5 mx-auto w-90 rounded-4 shadow-lg container-fluid"
+    >
+      <div class="container">
+        <div class="row text-center g-4">
+          <div
+            class="col-md-4 d-flex align-items-center justify-content-center gap-3"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+          >
+            <div class="icon-box rounded-circle bg-aqua-light text-aqua p-3">
+              <i class="fas fa-clock fa-2x"></i>
+            </div>
+            <div class="text-start">
+              <h6 class="mb-0 fw-bold">Opening Hours</h6>
+              <small class="text-muted">24 Hours / 7 Days</small>
+            </div>
+          </div>
+          <div
+            class="col-md-4 d-flex align-items-center justify-content-center gap-3 border-start border-end border-light-subtle"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+          >
+            <div class="icon-box rounded-circle bg-aqua-light text-aqua p-3">
+              <i class="fas fa-ambulance fa-2x"></i>
+            </div>
+            <div class="text-start">
+              <h6 class="mb-0 fw-bold">Emergency Ambulance</h6>
+              <small class="text-muted"
+                >Call Immediately: +234 805 551 8114</small
+              >
+            </div>
+          </div>
+          <div
+            class="col-md-4 d-flex align-items-center justify-content-center gap-3"
+            data-aos="zoom-in"
+            data-aos-delay="300"
+          >
+            <div class="icon-box rounded-circle bg-aqua-light text-aqua p-3">
+              <i class="fas fa-user-clock fa-2x"></i>
+            </div>
+            <div class="text-start">
+              <h6 class="mb-0 fw-bold">Visiting Hours</h6>
+              <small class="text-muted">10:00 AM - 8:00 PM</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-6 section-bg">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+            <div class="position-relative">
+              <img loading="lazy" decoding="async"
+                src="img/Pateint Care/Seeing pateints.jpg"
+                onerror="
+                  this.src = 'https://placehold.co/600x400?text=Patient+Care'
+                "
+                class="img-fluid rounded-4 shadow-lg about-img"
+                alt="About Panraf"
+              />
+              <div
+                class="experience-badge glass-card p-4 rounded-3 position-absolute bottom-0 end-0 mb-4 me-n4 shadow d-none d-md-block"
+              >
+                <h3 class="fw-bold text-aqua mb-0">20+</h3>
+                <p class="mb-0 fw-medium">Years of Experience</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+            <h6 class="text-aqua fw-bold text-uppercase ls-1">
+              About Panraf Hospital
+            </h6>
+            <h2 class="fw-bold mb-4 display-6">Healing Hands, Caring Hearts</h2>
+            <p class="text-muted mb-4">
+              Panraf Hospital is a premier healthcare institution dedicated to
+              excellence in patient care. Under the visionary leadership of our
+              <strong>MD, Dr. Odia Festus</strong>, and
+              <strong>Director of Administration, Dr. Nelson Odia</strong>, we
+              strive to provide holistic medical services.
+            </p>
+
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fas fa-check-circle text-aqua"></i>
+                  <span>Modern Laboratory</span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fas fa-check-circle text-aqua"></i>
+                  <span>Professional Doctors</span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fas fa-check-circle text-aqua"></i>
+                  <span>24/7 Emergency</span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fas fa-check-circle text-aqua"></i>
+                  <span>Affordable Care</span>
+                </div>
+              </div>
+            </div>
+            <a href="about.html" class="btn btn-outline-aqua rounded-pill px-4 glow-effect"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose-us" class="py-6 position-relative overflow-hidden">
+      <!-- Decorative Background Element -->
+      <div class="position-absolute top-0 end-0 p-5 opacity-10">
+        <i class="fas fa-hospital-symbol fa-10x text-aqua"></i>
+      </div>
+
+      <div class="container position-relative z-2">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Why Choose Us</h6>
+          <h2 class="fw-bold display-6">Excellence in Every Interaction</h2>
+          <div class="divider mx-auto mt-3"></div>
+          <p class="text-muted mt-3 w-md-75 mx-auto">
+            We combine medical expertise with a compassionate approach to
+            provide the best possible outcome for every patient.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Feature 1 -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div
+              class="card h-100 border-0 shadow-sm hover-lift text-center p-4"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-user-md fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Expert Doctors</h5>
+              <p class="text-muted small mb-0">
+                Highly qualified specialists dedicated to your well-being and
+                recovery.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div
+              class="card h-100 border-0 shadow-sm hover-lift text-center p-4"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-microscope fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Modern Tech</h5>
+              <p class="text-muted small mb-0">
+                State-of-the-art diagnostic and treatment equipment for accurate
+                results.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div
+              class="card h-100 border-0 shadow-sm hover-lift text-center p-4"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-clock fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">24/7 Support</h5>
+              <p class="text-muted small mb-0">
+                Round-the-clock emergency services and medical attention when
+                you need it.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 4 -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
+            <div
+              class="card h-100 border-0 shadow-sm hover-lift text-center p-4"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-hand-holding-heart fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Patient Centric</h5>
+              <p class="text-muted small mb-0">
+                Personalized care plans tailored to meet individual health
+                needs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Clinical Services Section -->
+    <section
+      id="weekly-services"
+      class="py-6 position-relative overflow-hidden section-bg"
+    >
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <span class="badge bg-aqua-soft text-aqua mb-2 px-3 py-2 rounded-pill"
+            >Weekly Schedule</span
+          >
+          <h2 class="fw-bold display-6">Weekly Clinical Services</h2>
+          <div class="divider mx-auto mt-3"></div>
+          <p class="text-muted mt-3 w-md-75 mx-auto">
+            Consistent, specialized care for our community's most vulnerable
+            members.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Immunization Card -->
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div
+              class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden hover-lift bg-card"
+            >
+              <div class="row g-0 h-100">
+                <div class="col-md-5 position-relative">
+                  <img loading="lazy" decoding="async"
+                    src="img/Immunization/IMG-20251009-WA0042.jpg"
+                    onerror="
+                      this.src =
+                        'https://placehold.co/600x600?text=Immunization'
+                    "
+                    class="img-fluid h-100 w-100 object-fit-cover"
+                    alt="Immunization"
+                    style="min-height: 250px; object-fit: cover"
+                  />
+                  <div class="position-absolute top-0 start-0 m-3">
+                    <span
+                      class="badge bg-aqua text-white px-3 py-2 rounded-pill shadow-sm"
+                    >
+                      <i class="fas fa-calendar-alt me-1"></i> Thursdays
+                    </span>
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div
+                    class="card-body p-4 d-flex flex-column h-100 justify-content-center"
+                  >
+                    <div
+                      class="icon-box rounded-circle bg-aqua-light text-aqua mb-3 d-inline-flex align-items-center justify-content-center"
+                      style="width: 70px; height: 70px"
+                    >
+                      <i class="fas fa-syringe fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Immunization Clinic</h4>
+                    <p class="text-muted mb-4 small">
+                      Protecting our future through timely vaccinations and
+                      disease prevention for children.
+                    </p>
+                    <div
+                      class="d-flex align-items-center text-aqua fw-bold mt-auto"
+                    >
+                      <i class="fas fa-clock me-2"></i> 8:00 AM – 2:00 PM
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Antenatal Card -->
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div
+              class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden hover-lift bg-card"
+            >
+              <div class="row g-0 h-100">
+                <div class="col-md-5 position-relative">
+                  <img loading="lazy" decoding="async"
+                    src="img/anti/IMG-20260116-WA0078.jpg"
+                    onerror="
+                      this.src = 'https://placehold.co/600x600?text=Antenatal'
+                    "
+                    class="img-fluid h-100 w-100 object-fit-cover"
+                    alt="Antenatal Care"
+                    style="min-height: 250px; object-fit: cover"
+                  />
+                  <div class="position-absolute top-0 start-0 m-3">
+                    <span
+                      class="badge bg-aqua text-white px-3 py-2 rounded-pill shadow-sm"
+                    >
+                      <i class="fas fa-calendar-alt me-1"></i> Fridays
+                    </span>
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div
+                    class="card-body p-4 d-flex flex-column h-100 justify-content-center"
+                  >
+                    <div
+                      class="icon-box rounded-circle bg-aqua-light text-aqua mb-3 d-inline-flex align-items-center justify-content-center"
+                      style="width: 70px; height: 70px"
+                    >
+                      <i class="fas fa-person-pregnant fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Antenatal Care</h4>
+                    <p class="text-muted mb-4 small">
+                      Nurturing life with expert maternal care, monitoring, and
+                      nutritional advice.
+                    </p>
+                    <div
+                      class="d-flex align-items-center text-aqua fw-bold mt-auto"
+                    >
+                      <i class="fas fa-clock me-2"></i> 8:00 AM – 4:00 PM
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments" class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Departments</h6>
+          <h2 class="fw-bold display-6">Our Centers of Excellence</h2>
+          <div class="divider mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Department Items -->
+          <script>
+            const depts = [
+              {
+                name: "Emergency",
+                icon: "fa-ambulance",
+                desc: "24/7 Rapid response unit.",
+                link: "departments/emergency.html",
+              },
+              {
+                name: "Nursing",
+                icon: "fa-user-nurse",
+                desc: "Compassionate patient care.",
+                link: "departments/nursing.html",
+              },
+              {
+                name: "Laboratory",
+                icon: "fa-flask",
+                desc: "Advanced diagnostic services.",
+                link: "departments/laboratory.html",
+              },
+              {
+                name: "Radiology",
+                icon: "fa-x-ray",
+                desc: "X-ray and imaging center.",
+                link: "departments/radiology.html",
+              },
+              {
+                name: "Dental",
+                icon: "fa-tooth",
+                desc: "Complete oral health care.",
+                link: "departments/dental.html",
+              },
+              {
+                name: "Optometry",
+                icon: "fa-eye",
+                desc: "Vision and eye care specialist.",
+                link: "departments/optometry.html",
+              },
+              {
+                name: "Pharmacy",
+                icon: "fa-pills",
+                desc: "Well-stocked dispensary.",
+                link: "departments/pharmacy.html",
+              },
+              {
+                name: "Admin & Legal",
+                icon: "fa-briefcase",
+                desc: "Hospital management & ethics.",
+                link: "departments/admin-legal.html",
+              },
+              {
+                name: "Records",
+                icon: "fa-file-medical",
+                desc: "Secure patient data management.",
+                link: "departments/records.html",
+              },
+              {
+                name: "Kitchen",
+                icon: "fa-utensils",
+                desc: "Nutritious patient meals.",
+                link: "departments/kitchen.html",
+              },
+              {
+                name: "Sanitary",
+                icon: "fa-broom",
+                desc: "Hygiene and sterilization.",
+                link: "departments/sanitary.html",
+              },
+            ];
+
+            depts.forEach((dept, index) => {
+              document.write(`
+                        <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="${
+                          index * 50
+                        }">
+                           <a href="${dept.link}" class="text-decoration-none">
+                            <div class="dept-card p-4 rounded-4 text-center h-100 position-relative overflow-hidden group">
+                                <div class="dept-icon-bg"><i class="fas ${
+                                  dept.icon
+                                }"></i></div>
+                                <div class="icon-wrapper mb-4 text-aqua bg-aqua-light rounded-circle mx-auto d-flex align-items-center justify-content-center">
+                                    <i class="fas ${dept.icon} fa-2x"></i>
+                                </div>
+                                <h5 class="fw-bold mb-3" style="color: var(--text-main);">${dept.name}</h5>
+                                <p class="text-muted small mb-0">${
+                                  dept.desc
+                                }</p>
+                                <div class="card-glow"></div>
+                            </div>
+                           </a>
+                        </div>
+                        `);
+            });
+          </script>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="py-6 section-bg">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Our Team</h6>
+          <h2 class="fw-bold display-6">Meet Our Specialists</h2>
+          <div class="divider mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <!-- Doctor 1 -->
+          <div class="col-lg-3 col-md-6" data-aos="fade-up">
+            <div class="doctor-card rounded-4 overflow-hidden">
+              <div class="doctor-img-wrapper">
+                <img loading="lazy" decoding="async"
+                  src="img/Doctors/Dr. Odia Festus.jpg"
+                  onerror="
+                    this.src = 'https://placehold.co/400x500?text=Dr.+Odia'
+                  "
+                  alt="Dr. Odia Festus"
+                />
+                <div class="doctor-info-overlay">
+                  <p class="doctor-role">
+                    Managing Director with focus on patient care & innovation
+                  </p>
+                  <div class="doctor-stats">
+                    <h5 class="doctor-name">
+                      Dr. Odia Festus
+                      <i class="fas fa-check-circle verified-badge"></i>
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Doctor 2 -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="doctor-card rounded-4 overflow-hidden">
+              <div class="doctor-img-wrapper">
+                <img loading="lazy" decoding="async"
+                  src="img/Doctors/Dr. Armstrong.png"
+                  onerror="
+                    this.src = 'https://placehold.co/400x500?text=Dr.+Nelson'
+                  "
+                  alt="Dr. Armstrong"
+                />
+                <div class="doctor-info-overlay">
+                  <p class="doctor-role">
+                    Senior Specialist focused on advanced clinical solutions
+                  </p>
+                  <div class="doctor-stats">
+                    <h5 class="doctor-name">
+                      Dr. Armstrong Omozokpia
+                      <i class="fas fa-check-circle verified-badge"></i>
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Doctor 3 -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="doctor-card rounded-4 overflow-hidden">
+              <div class="doctor-img-wrapper">
+                <img loading="lazy" decoding="async"
+                  src="img/Doctors/Dr. Tolu.png"
+                  onerror="
+                    this.src = 'https://placehold.co/400x500?text=Dr.+Tolu'
+                  "
+                  alt="Dr. Tolu"
+                />
+                <div class="doctor-info-overlay">
+                  <p class="doctor-role">
+                    Senior Pediatric and General Practice Specialist
+                  </p>
+                  <div class="doctor-stats">
+                    <h5 class="doctor-name">
+                      Dr. Toluwani Olayinka
+                      <i class="fas fa-check-circle verified-badge"></i>
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Doctor 4 -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="doctor-card rounded-4 overflow-hidden">
+              <div class="doctor-img-wrapper">
+                <img loading="lazy" decoding="async"
+                  src="img/Doctors/doc4.jpg"
+                  onerror="
+                    this.src = 'https://placehold.co/400x500?text=Specialist'
+                  "
+                  alt="Specialist"
+                />
+                <div class="doctor-info-overlay">
+                  <p class="doctor-role">
+                    Dedicated specialist providing expert diagnostics & care
+                  </p>
+                  <div class="doctor-stats">
+                    <h5 class="doctor-name">
+                      Dr. Ugo
+                      <i class="fas fa-check-circle verified-badge"></i>
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div
+      class="section-stats bg-aqua text-white py-5 position-relative overflow-hidden"
+    >
+      <div class="container position-relative z-2">
+        <div class="row g-4 text-center">
+          <div class="col-md-3">
+            <h2 class="display-4 fw-bold mb-0">3</h2>
+            <p class="opacity-75">Locations</p>
+          </div>
+          <div class="col-md-3">
+            <h2 class="display-4 fw-bold mb-0">50+</h2>
+            <p class="opacity-75">Doctors</p>
+          </div>
+          <div class="col-md-3">
+            <h2 class="display-4 fw-bold mb-0">15+</h2>
+            <p class="opacity-75">Departments</p>
+          </div>
+          <div class="col-md-3">
+            <h2 class="display-4 fw-bold mb-0">10k+</h2>
+            <p class="opacity-75">Happy Patients</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+          <img src="img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emergency Department | Panraf Hospital</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      :root {
+        --dept-primary: #dc3545; /* Red urgency accent */
+        --dept-primary-glow: rgba(220, 53, 69, 0.4);
+      }
+
+      h1,
+      h2,
+      h3,
+      .dept-title {
+        font-family: "Outfit", sans-serif;
+        letter-spacing: 1px;
+      }
+
+      /* Hero U1: Video Loop BG (Simulated with animated CSS gradient & pattern) */
+      .emergency-hero {
+        position: relative;
+        height: 100vh;
+        min-height: 600px;
+        background: radial-gradient(circle at center, #1a0505 0%, #0d1b2a 100%);
+        overflow: hidden;
+      }
+
+      .emergency-hero::before {
+        content: "";
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(255, 0, 0, 0.03) 10px,
+          rgba(255, 0, 0, 0.03) 20px
+        );
+        animation: pulse-bg 15s linear infinite;
+        opacity: 0.5;
+      }
+
+      @keyframes pulse-bg {
+        0% {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        100% {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      /* Motif U2: Pulse Rings */
+      .pulse-ring-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .pulse-ring {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 2px solid var(--dept-primary);
+        animation: pulse-ring-anim 2s cubic-bezier(0.215, 0.61, 0.355, 1)
+          infinite;
+        opacity: 0;
+      }
+
+      .pulse-ring:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+      .pulse-ring:nth-child(3) {
+        animation-delay: 1.2s;
+      }
+
+      @keyframes pulse-ring-anim {
+        0% {
+          transform: scale(0.8);
+          opacity: 1;
+          border-width: 4px;
+        }
+        100% {
+          transform: scale(2.5);
+          opacity: 0;
+          border-width: 1px;
+        }
+      }
+
+      .pulse-icon {
+        position: relative;
+        z-index: 2;
+        background: var(--dept-primary);
+        color: white;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        box-shadow: 0 0 20px var(--dept-primary-glow);
+      }
+
+      /* Accent overrides */
+      .text-dept-accent {
+        color: var(--dept-primary) !important;
+      }
+      .bg-dept-accent {
+        background-color: var(--dept-primary) !important;
+      }
+      .border-dept-accent {
+        border-color: var(--dept-primary) !important;
+      }
+
+      .btn-dept {
+        background-color: var(--dept-primary);
+        color: white;
+        border: none;
+      }
+      .btn-dept:hover {
+        background-color: #b02a37;
+        color: white;
+      }
+
+      /* Stats U3: Animated count-up cards */
+      .stat-card-urgency {
+        background: var(--bg-card);
+        border-left: 4px solid var(--dept-primary);
+        border-radius: 0.5rem;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transform: translateY(0);
+        transition: transform 0.3s ease;
+      }
+      .stat-card-urgency:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-number {
+        font-size: 4rem;
+        line-height: 1;
+        color: var(--dept-primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .process-step {
+        position: relative;
+        padding-left: 3rem;
+        margin-bottom: 2rem;
+      }
+      .process-step::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 30px;
+        bottom: -20px;
+        width: 2px;
+        background: rgba(220, 53, 69, 0.2);
+      }
+      .process-step:last-child::before {
+        display: none;
+      }
+
+      .step-icon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 24px;
+        height: 24px;
+        background: var(--dept-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.8rem;
+        font-family: "Outfit", sans-serif;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- S1: Hero Section -->
+    <header
+      class="emergency-hero d-flex align-items-center text-white position-relative"
+    >
+      <div class="container position-relative z-2">
+        <div class="row align-items-center">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+            <span
+              class="badge bg-dept-accent text-white mb-3 px-3 py-2 rounded-pill fs-6 ls-1"
+              >24/7 RAPID RESPONSE</span
+            >
+            <h1 class="display-1 text-white mb-3">
+              EMERGENCY <br />DEPARTMENT
+            </h1>
+            <p
+              class="lead text-white-50 mb-5 border-start border-3 border-dept-accent ps-3"
+            >
+              Seconds matter. Our dedicated trauma and emergency team is
+              prepared around the clock to provide critical life-saving care
+              with speed and precision.
+            </p>
+            <div class="d-flex gap-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua rounded-pill px-5 d-flex align-items-center glow-effect fw-bold focus-ring shadow-lg"
+              >
+                <i class="fas fa-phone-alt me-2"></i> Call Emergency
+              </a>
+            </div>
+          </div>
+          <div
+            class="col-lg-6 d-none d-lg-flex justify-content-center"
+            data-aos="zoom-in"
+            data-aos-duration="1000"
+          >
+            <div class="pulse-ring-container">
+              <div class="pulse-ring"></div>
+              <div class="pulse-ring"></div>
+              <div class="pulse-ring"></div>
+              <div class="pulse-icon">
+                <i class="fas fa-ambulance pulse-core"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- S2: Overview -->
+    <section class="py-6 section-bg">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-dept-accent fw-bold text-uppercase ls-1">
+            What We Do
+          </h6>
+          <h2 class="display-5">Critical Care On Demand</h2>
+          <div class="divider mx-auto mt-3 bg-dept-accent"></div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div
+              class="card h-100 border-0 shadow-sm p-4 text-center hover-lift"
+            >
+              <div
+                class="pulse-ring-container mx-auto mb-4"
+                style="width: 60px; height: 60px"
+              >
+                <div
+                  class="pulse-ring"
+                  style="width: 60px; height: 60px; animation-duration: 3s"
+                ></div>
+                <div
+                  class="pulse-icon"
+                  style="width: 50px; height: 50px; font-size: 1.2rem"
+                >
+                  <i class="fas fa-heartbeat"></i>
+                </div>
+              </div>
+              <h4 class="dept-title">Trauma Care</h4>
+              <p class="text-muted small">
+                Immediate stabilization and surgical intervention for severe
+                injuries.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div
+              class="card h-100 border-0 shadow-sm p-4 text-center hover-lift"
+            >
+              <div
+                class="pulse-ring-container mx-auto mb-4"
+                style="width: 60px; height: 60px"
+              >
+                <div
+                  class="pulse-ring"
+                  style="width: 60px; height: 60px; animation-duration: 3s"
+                ></div>
+                <div
+                  class="pulse-icon"
+                  style="width: 50px; height: 50px; font-size: 1.2rem"
+                >
+                  <i class="fas fa-lungs"></i>
+                </div>
+              </div>
+              <h4 class="dept-title">Resuscitation</h4>
+              <p class="text-muted small">
+                Advanced life support teams ready for cardiac and respiratory
+                emergencies.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div
+              class="card h-100 border-0 shadow-sm p-4 text-center hover-lift"
+            >
+              <div
+                class="pulse-ring-container mx-auto mb-4"
+                style="width: 60px; height: 60px"
+              >
+                <div
+                  class="pulse-ring"
+                  style="width: 60px; height: 60px; animation-duration: 3s"
+                ></div>
+                <div
+                  class="pulse-icon"
+                  style="width: 50px; height: 50px; font-size: 1.2rem"
+                >
+                  <i class="fas fa-procedures"></i>
+                </div>
+              </div>
+              <h4 class="dept-title">Acute Medicine</h4>
+              <p class="text-muted small">
+                Rapid diagnosis and treatment for sudden and severe medical
+                conditions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Stats -->
+    <section class="py-6 position-relative">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+            <h6 class="text-dept-accent fw-bold text-uppercase ls-1">
+              Our Capacity
+            </h6>
+            <h2 class="display-5 mb-4">Numbers That Save Lives</h2>
+            <p class="text-muted mb-4">
+              We are equipped with the infrastructure and the medical personnel
+              required to handle high volumes of urgent cases without
+              compromising on the quality of life-saving care.
+            </p>
+          </div>
+          <div class="col-lg-7" id="counter-section">
+            <div class="row g-4">
+              <div class="col-sm-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-card-urgency">
+                  <div class="stat-number" data-target="15">0</div>
+                  <h5 class="fw-bold fs-4 dept-title mb-0">Minutes</h5>
+                  <p class="text-muted small mb-0">Average Wait Time</p>
+                </div>
+              </div>
+              <div class="col-sm-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-card-urgency">
+                  <div class="stat-number" data-target="24">0</div>
+                  <h5 class="fw-bold fs-4 dept-title mb-0">Hours</h5>
+                  <p class="text-muted small mb-0">Active Operation</p>
+                </div>
+              </div>
+              <div class="col-sm-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-card-urgency">
+                  <div class="stat-number" data-target="5">0</div>
+                  <h5 class="fw-bold fs-4 dept-title mb-0">Ambulances</h5>
+                  <p class="text-muted small mb-0">On Standby</p>
+                </div>
+              </div>
+              <div class="col-sm-6" data-aos="zoom-in" data-aos-delay="400">
+                <div class="stat-card-urgency">
+                  <div class="stat-number" data-target="100">0</div>
+                  <h5 class="fw-bold fs-4 dept-title mb-0">Percent</h5>
+                  <p class="text-muted small mb-0">Commitment</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Process -->
+    <section class="py-6 section-bg">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-dept-accent fw-bold text-uppercase ls-1">
+            Triage Protocol
+          </h6>
+          <h2 class="display-5">How We Respond</h2>
+          <div class="divider mx-auto mt-3 bg-dept-accent"></div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div
+              class="glass-card p-4 p-md-5 rounded-4 shadow-sm"
+              data-aos="fade-up"
+            >
+              <div class="process-step">
+                <div class="step-icon">1</div>
+                <h4 class="dept-title text-dept-accent fs-3">
+                  Arrival & Assessment
+                </h4>
+                <p class="text-muted">
+                  Immediate visual and vital sign check by emergency triage
+                  nurses to determine the severity of the condition.
+                </p>
+              </div>
+              <div class="process-step">
+                <div class="step-icon">2</div>
+                <h4 class="dept-title text-dept-accent fs-3">
+                  Prioritization (Triage)
+                </h4>
+                <p class="text-muted">
+                  Patients are categorized based on clinical urgency, from
+                  life-threatening to non-urgent, to ensure immediate attention
+                  for critical cases.
+                </p>
+              </div>
+              <div class="process-step">
+                <div class="step-icon">3</div>
+                <h4 class="dept-title text-dept-accent fs-3">
+                  Intervention & Stabilization
+                </h4>
+                <p class="text-muted">
+                  Our doctors administer life-saving treatments, required
+                  emergency surgeries, or medication to stabilize the patient.
+                </p>
+              </div>
+              <div class="process-step">
+                <div class="step-icon">4</div>
+                <h4 class="dept-title text-dept-accent fs-3">
+                  Admission or Discharge
+                </h4>
+                <p class="text-muted">
+                  Once stabilized, the patient is either admitted to the
+                  ICU/ward or discharged with proper medication and follow-up
+                  care instructions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: CTA -->
+    <section
+      id="contact"
+      class="py-6 text-center text-white position-relative"
+      style="background: var(--dept-primary)"
+    >
+      <div class="container position-relative z-2">
+        <h2 class="display-4 text-white mb-4">Need Immediate Assistance?</h2>
+        <p class="lead text-white-50 mb-5 mx-auto" style="max-width: 600px">
+          Do not delay if you or someone else is experiencing a life-threatening
+          emergency. Head straight to our facility or dispatch our ambulance.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a
+            href="tel:+1234567890"
+            class="btn btn-light btn-lg rounded-pill px-5 text-dark fw-bold glow-effect focus-ring"
+            >Call 112 / 911</a
+          >
+          <a
+            href="#booking"
+            class="btn btn-outline-light btn-lg rounded-pill px-5 glow-effect focus-ring"
+            >Direct Line: +234 805 551 8114</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+    <!-- Counter Animation Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const counters = document.querySelectorAll(".stat-number");
+        let animated = false;
+
+        const animateCounters = () => {
+          counters.forEach((counter) => {
+            const updateCount = () => {
+              const target = +counter.getAttribute("data-target");
+              const count = +counter.innerText;
+              const inc = target / 50;
+
+              if (count < target) {
+                counter.innerText = Math.ceil(count + inc);
+                setTimeout(updateCount, 40);
+              } else {
+                counter.innerText =
+                  target + (target === 100 || target === 50 ? "+" : "");
+              }
+            };
+            updateCount();
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0].isIntersecting && !animated) {
+              animateCounters();
+              animated = true;
+            }
+          },
+          { threshold: 0.5 },
+        );
+
+        const section = document.getElementById("counter-section");
+        if (section) observer.observe(section);
+      });
+    </script>
+  </body>
+</html>

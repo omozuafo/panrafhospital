@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanitary & Hygiene Department | Panraf Hospital</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      :root {
+        --dept-accent: #00C896;
+        --dept-clean-blue: #E0F7FA;
+        --dept-deep-aqua: #006064;
+      }
+      
+      h1, h2, h3, h4, h5, .dept-title {
+        font-family: 'Outfit', sans-serif;
+      }
+
+      .text-base { color: var(--text-main); }
+
+      /* Bubble Wrapper */
+      .bubble-wrap {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .bubble {
+        position: absolute;
+        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), rgba(0, 200, 150, 0.1));
+        border-radius: 50%;
+        box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.2), 0 0 10px rgba(0, 200, 150, 0.05);
+        border: 1px solid rgba(255,255,255,0.2);
+        animation: float-bubble linear infinite;
+        opacity: 0;
+      }
+
+      @keyframes float-bubble {
+        0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+        20% { opacity: 0.6; }
+        80% { opacity: 0.6; }
+        100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+      }
+
+      /* Service Feature Cards */
+      .clean-card {
+        background: var(--bg-card);
+        border-radius: 1rem;
+        padding: 3rem 2rem;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .clean-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 200, 150, 0.1);
+      }
+      .clean-icon-wrap {
+        width: 80px; height: 80px;
+        background: rgba(0, 200, 150, 0.1);
+        color: var(--dept-accent);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+      }
+
+      /* Stats U3: Progress rings (Water droplets style) */
+      .droplet-wrap {
+        position: relative;
+        width: 150px;
+        margin: 0 auto;
+      }
+
+      .droplet-svg {
+        transform: rotate(-90deg);
+        filter: drop-shadow(0 5px 10px rgba(0,200,150,0.2));
+      }
+      
+      .drop-bg { fill: none; stroke: var(--border-color); stroke-width: 8; stroke-linecap: round; }
+      .drop-progress { 
+        fill: none; stroke: url(#gradient); stroke-width: 8; stroke-linecap: round;
+        stroke-dasharray: 283; /* 2 * pi * 45 */
+        stroke-dashoffset: 283;
+        transition: stroke-dashoffset 2s cubic-bezier(0.19, 1, 0.22, 1);
+      }
+      
+      .droplet-value {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--text-main);
+      }
+
+      /* Waste Management List */
+      .waste-list { list-style: none; padding: 0; }
+      .waste-item {
+        background: var(--bg-card);
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        border: 1px solid var(--border-color);
+      }
+      .waste-color-code {
+        width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        color: white; font-weight: bold;
+      }
+      .code-red { background: #e74c3c; } /* Biohazard */
+      .code-yellow { background: #f1c40f; color: #111; } /* Clinical */
+      .code-black { background: #34495e; } /* General */
+
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section d-flex align-items-center" style="background: url('../img/Sanitary/sanitary.jpg') center/cover no-repeat;">
+      <div class="hero-overlay"></div>
+      <div class="container position-relative z-2">
+        <div class="row">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+            <span class="badge bg-aqua-soft text-aqua mb-3 px-3 py-2 rounded-pill shadow-sm">ENVIRONMENTAL SERVICES</span>
+            <h1 class="display-3 fw-bold text-white mb-4">
+              The Invisible <br/>Shield of Health.
+            </h1>
+            <p class="lead text-white-50 mb-5 w-75">
+              Medical excellence begins with absolute cleanliness. Our sanitary department ensures that every ward, theater, and corridor is meticulously disinfected to provide a safe environment for healing.
+            </p>
+            <div class="d-flex gap-3">
+              <a href="#services" class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect fw-bold shadow-lg text-white">View Protocols</a>
+              <a href="../index.html#contact" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold shadow-sm">Contact Dept</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- S2: Cleaning Standards (Icon Cards) -->
+    <section class="py-6">
+       <!-- Bubble generator container -->
+       <div class="bubble-wrap" id="bubble-container"></div>
+       
+       <div class="container position-relative z-1 pt-5">
+         <div class="text-center mb-5" data-aos="fade-up">
+           <h6 class="fw-bold text-uppercase ls-1 font-family-outfit" style="color: var(--dept-accent);">Daily Operations</h6>
+           <h2 class="display-5 text-base dept-title">Sterilization Standards</h2>
+           <div class="divider mx-auto mt-3 bg-aqua"></div>
+         </div>
+         
+         <div class="row g-4">
+           <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="clean-card h-100">
+                 <div class="clean-icon-wrap"><i class="fas fa-pump-soap"></i></div>
+                 <h4 class="dept-title text-base mb-3">Surface Decontamination</h4>
+                 <p class="small text-muted font-family-outfit">High-touch surfaces (doorknobs, bed rails, counters) are wiped down hourly using hospital-grade disinfectants.</p>
+              </div>
+           </div>
+           <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="clean-card h-100">
+                 <div class="clean-icon-wrap"><i class="fas fa-wind"></i></div>
+                 <h4 class="dept-title text-base mb-3">Air Purification</h4>
+                 <p class="small text-muted font-family-outfit">HEPA filtration routines and UV-C light sanitation used in critical areas like the ICU and Operating Theaters.</p>
+              </div>
+           </div>
+           <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+              <div class="clean-card h-100">
+                 <div class="clean-icon-wrap"><i class="fas fa-tshirt"></i></div>
+                 <h4 class="dept-title text-base mb-3">Thermal Laundry</h4>
+                 <p class="small text-muted font-family-outfit">All linens and patient gowns are subjected to high-temperature thermal disinfection and sealed immediately.</p>
+              </div>
+           </div>
+         </div>
+       </div>
+    </section>
+
+    <!-- S3: Cleanliness Metrics (Water Droplet Rings) -->
+    <section class="py-6 section-bg">
+       <div class="container">
+          <div class="row justify-content-center text-center">
+             <div class="col-lg-8 mb-5" data-aos="fade-up">
+                <h2 class="display-6 dept-title text-base mb-4">Infection Control Metrics</h2>
+                <p class="text-muted font-family-outfit">Our rigorous protocols yield measurable results, keeping patients and our medical staff safe year-round.</p>
+             </div>
+          </div>
+          
+          <div class="row justify-content-center pt-3 chart-trigger">
+             
+             <!-- Define gradient for SVG -->
+             <svg width="0" height="0">
+               <defs>
+                 <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                   <stop offset="0%" stop-color="#00C896" />
+                   <stop offset="100%" stop-color="#006064" />
+                 </linearGradient>
+               </defs>
+             </svg>
+
+             <div class="col-md-4 text-center mb-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="droplet-wrap">
+                   <svg class="droplet-svg" width="150" height="150" viewBox="0 0 100 100">
+                      <circle class="drop-bg" cx="50" cy="50" r="45"></circle>
+                      <circle class="drop-progress" cx="50" cy="50" r="45" data-target="99"></circle>
+                   </svg>
+                   <span class="droplet-value">99<span style="font-size:1rem;">%</span></span>
+                </div>
+                <h5 class="dept-title mt-4 text-base">Sanitation Coverage</h5>
+             </div>
+             
+             <div class="col-md-4 text-center mb-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="droplet-wrap">
+                   <svg class="droplet-svg" width="150" height="150" viewBox="0 0 100 100">
+                      <circle class="drop-bg" cx="50" cy="50" r="45"></circle>
+                      <circle class="drop-progress" cx="50" cy="50" r="45" data-target="100"></circle>
+                   </svg>
+                   <span class="droplet-value">100<span style="font-size:1rem;">%</span></span>
+                </div>
+                <h5 class="dept-title mt-4 text-base">Staff Compliance</h5>
+             </div>
+             
+             <div class="col-md-4 text-center mb-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="droplet-wrap">
+                   <svg class="droplet-svg" width="150" height="150" viewBox="0 0 100 100">
+                      <circle class="drop-bg" cx="50" cy="50" r="45"></circle>
+                      <circle class="drop-progress" cx="50" cy="50" r="45" data-target="0"></circle>
+                   </svg>
+                   <span class="droplet-value" style="color: var(--dept-accent);">0<span style="font-size:1rem;">%</span></span>
+                </div>
+                <h5 class="dept-title mt-4 text-base">HAIs Reported</h5>
+                <p class="small text-muted mb-0 font-family-outfit">(Hospital Acquired Infections)</p>
+             </div>
+             
+          </div>
+       </div>
+    </section>
+
+    <!-- S4: Waste Management -->
+    <section class="py-6 position-relative z-1" style="margin-top: 50px;">
+       <div class="container">
+          <div class="row align-items-center">
+             <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                <h6 class="fw-bold text-uppercase ls-1 font-family-outfit mb-3" style="color: var(--dept-accent);">Proper Disposal</h6>
+                <h2 class="display-5 text-base dept-title mb-4">Medical Waste Segregation</h2>
+                <p class="text-muted font-family-outfit mb-4">
+                   We adhere strictly to WHO guidelines for medical waste management. Proper color-coding prevents accidental exposure and environmental contamination.
+                </p>
+                <a href="#" class="btn btn-outline-aqua rounded-pill px-4 glow-effect fw-bold">Download Guidelines PDF</a>
+             </div>
+             <div class="col-lg-6" data-aos="fade-left">
+                <ul class="waste-list">
+                   <li class="waste-item shadow-sm">
+                      <div class="waste-color-code code-red"><i class="fas fa-biohazard"></i></div>
+                      <div>
+                         <h5 class="dept-title m-0 text-base">Red Bin (Biohazard)</h5>
+                         <p class="small text-muted m-0 font-family-outfit">Infectious waste, blood-soaked materials, and contaminated PPE.</p>
+                      </div>
+                   </li>
+                   <li class="waste-item shadow-sm">
+                      <div class="waste-color-code code-yellow"><i class="fas fa-syringe"></i></div>
+                      <div>
+                         <h5 class="dept-title m-0 text-base">Yellow Box (Sharps)</h5>
+                         <p class="small text-muted m-0 font-family-outfit">Needles, scalpels, and broken ampoules in puncture-proof containers.</p>
+                      </div>
+                   </li>
+                   <li class="waste-item shadow-sm">
+                      <div class="waste-color-code code-black"><i class="fas fa-trash"></i></div>
+                      <div>
+                         <h5 class="dept-title m-0 text-base">Black Bin (General)</h5>
+                         <p class="small text-muted m-0 font-family-outfit">Non-hazardous, non-infectious everyday municipal waste.</p>
+                      </div>
+                   </li>
+                </ul>
+             </div>
+          </div>
+       </div>
+    </section>
+
+    <!-- S5: CTA Footer Card -->
+    <section class="pb-6">
+       <div class="container">
+          <div class="bg-card text-main border-0 rounded-4 p-5 text-center shadow-lg position-relative overflow-hidden" data-aos="fade-up">
+             <i class="fas fa-shield-virus fa-5x opacity-10 position-absolute text-muted" style="left: -10px; bottom: -20px;"></i>
+             <div class="position-relative z-1">
+                <h3 class="dept-title mb-3">Notice a sanitary issue?</h3>
+                <p class="lead font-family-outfit mb-4 mx-auto opacity-75" style="max-width: 500px;">
+                   The health of our environment is everyone's responsibility. Please report spills or unkempt areas immediately to our rapid response team.
+                </p>
+                <a href="tel:+2348000000000" class="btn btn-aqua rounded-pill px-5 fw-bold glow-effect">Call Housekeeping Desk</a>
+             </div>
+          </div>
+       </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Bubble Generator
+        const container = document.getElementById('bubble-container');
+        if(container) {
+          for(let i=0; i<15; i++) {
+            let b = document.createElement('div');
+            b.className = 'bubble';
+            let size = Math.random() * 40 + 20; // 20-60px
+            b.style.width = size + 'px';
+            b.style.height = size + 'px';
+            b.style.left = Math.random() * 100 + '%';
+            b.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            b.style.animationDelay = (Math.random() * 5) + 's';
+            container.appendChild(b);
+          }
+        }
+
+        // Droplet SVG Animation
+        const paths = document.querySelectorAll('.drop-progress');
+        let animated = false;
+
+        const observer = new IntersectionObserver((entries) => {
+          if(entries[0].isIntersecting && !animated) {
+            paths.forEach(path => {
+              const target = parseInt(path.getAttribute('data-target'));
+              const circumference = 283; // 2 * pi * r(45) roughly
+              // calculate offset based on (100 - target)% of circumference
+              // For 0%, offset = 283. For 100%, offset = 0.
+              const offset = circumference - (target / 100) * circumference;
+              path.style.strokeDashoffset = offset;
+            });
+            animated = true;
+          }
+        }, { threshold: 0.5 });
+        
+        const trig = document.querySelector('.chart-trigger');
+        if(trig) observer.observe(trig);
+      });
+    </script>
+  </body>
+</html>

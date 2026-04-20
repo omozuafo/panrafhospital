@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin & Legal Department | Panraf Hospital</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      :root {
+        --dept-base: #0d1b2a;
+        --dept-card: #112233;
+        --dept-accent: #00c896; /* Still need to honor system colors */
+        --dept-gold: #d4af37; /* Editorial Gold accent */
+        --dept-paper: #fafafa; /* Off-white paper background */
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .dept-title {
+        font-family: "Outfit", sans-serif;
+      }
+
+      body {
+        background-color: var(--dept-paper);
+        color: #2d3436; /* Dark slate for editorial feel */
+      }
+
+      /* Dark mode adjustment for inherited styles */
+      .navbar .nav-link {
+        color: var(--dept-base) !important;
+      }
+      .navbar.scrolled {
+        background: rgba(255, 255, 255, 0.95);
+      }
+      .bg-dark {
+        background-color: var(--dept-base) !important;
+      }
+
+      .text-gold {
+        color: var(--dept-gold);
+      }
+      .bg-gold {
+        background-color: var(--dept-gold);
+      }
+      .border-gold {
+        border-color: var(--dept-gold);
+      }
+
+      /* Hero U1: Kinetic Typography Layout */
+      .hero-kinetic {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+        background: url('../img/admin/admin.jpg') center/cover no-repeat;
+      }
+
+      /* Radial Overlay for image */
+      .hero-kinetic::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle, rgba(13,27,42,0.4) 0%, var(--dept-base) 100%);
+        z-index: 1;
+      }
+
+      /* Diagonal split background (right side) */
+      .hero-kinetic::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 45%;
+        background: var(--dept-base);
+        clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+        z-index: 2;
+      }
+
+      .kinetic-text-wrap {
+        position: relative;
+        z-index: 3;
+      }
+
+      .kinetic-line {
+        display: block;
+        font-size: 5rem;
+        line-height: 1;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #ffffff;
+        white-space: nowrap;
+        animation: slide-in 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        transform: translateY(100%);
+        opacity: 0;
+      }
+
+      .kinetic-line:nth-child(2) {
+        animation-delay: 0.2s;
+        padding-left: 2rem;
+        color: var(--dept-gold);
+        font-style: italic;
+        font-weight: 400;
+      }
+      .kinetic-line:nth-child(3) {
+        animation-delay: 0.4s;
+        padding-left: 4rem;
+      }
+
+      @keyframes slide-in {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        padding-left: 5rem;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* Motif U2: Editorial Document Blocks */
+      .editorial-block {
+        background: white;
+        padding: 4rem 3rem;
+        border-top: 5px solid var(--dept-gold);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        position: relative;
+      }
+
+      .editorial-block::before {
+        content: "§";
+        position: absolute;
+        top: 1rem;
+        right: 2rem;
+        font-size: 4rem;
+        color: rgba(212, 175, 55, 0.1);
+        font-family: "Outfit", sans-serif;
+      }
+
+      .editorial-meta {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--dept-accent);
+        display: block;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .editorial-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #4a4a4a;
+      }
+
+      .drop-cap::first-letter {
+        font-size: 3.5rem;
+        font-family: "Outfit", sans-serif;
+        float: left;
+        line-height: 0.8;
+        margin-right: 0.5rem;
+        color: var(--dept-gold);
+      }
+
+      /* Stats U3: Minimalist Textual Data Grid */
+      .textual-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        border-left: 1px solid rgba(0, 0, 0, 0.1);
+      }
+      .textual-cell {
+        padding: 3rem 2rem;
+        border-right: 1px solid rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        background: white;
+        transition: background 0.3s ease;
+      }
+      .textual-cell:hover {
+        background: var(--dept-base);
+        color: white;
+      }
+      .textual-cell:hover .cell-number {
+        color: var(--dept-gold);
+      }
+      .textual-cell:hover .cell-label {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .cell-number {
+        font-size: 4rem;
+        line-height: 1;
+        color: var(--dept-base);
+        font-family: "Outfit", sans-serif;
+        font-weight: 300;
+        display: block;
+        margin-bottom: 0.5rem;
+        transition: color 0.3s ease;
+      }
+      .cell-label {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #6c757d;
+        transition: color 0.3s ease;
+      }
+
+      /* Custom Btn */
+      .btn-editorial {
+        background: transparent;
+        border: 1px solid var(--dept-base);
+        color: var(--dept-base);
+        border-radius: 0;
+        font-family: "Outfit", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 1rem 2rem;
+      }
+      .btn-editorial:hover {
+        background: var(--dept-base);
+        color: white;
+      }
+
+      .btn-editorial-light {
+        background: transparent;
+        border: 1px solid white;
+        color: white;
+        border-radius: 0;
+        font-family: "Outfit", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .btn-editorial-light:hover {
+        background: white;
+        color: var(--dept-base);
+      }
+
+      @media (max-width: 991px) {
+        .kinetic-line {
+          font-size: 3rem;
+        }
+        .hero-kinetic::before {
+          clip-path: polygon(0 40%, 100% 20%, 100% 100%, 0 100%);
+          width: 100%;
+          top: 50%;
+        }
+        .hero-content {
+          padding-left: 1rem;
+          padding-top: 5rem;
+        }
+      }
+
+      /* Dark Mode Explicit Rules (Aggressive Enforcements) */
+      [data-theme="dark"] body,
+      [data-theme="dark"] section:not([style*="background"]) {
+        background-color: #0f172a !important;
+        color: #f1f5f9 !important;
+      }
+      
+      [data-theme="dark"] section[style*="background"] {
+        background-color: #0f172a !important; 
+        background-image: none !important;
+      }
+
+      [data-theme="dark"] .editorial-block,
+      [data-theme="dark"] .textual-cell,
+      [data-theme="dark"] .bg-white,
+      [data-theme="dark"] form.bg-white {
+        background-color: #1e293b !important;
+        border-color: #334155 !important;
+        color: #f1f5f9 !important;
+      }
+
+      [data-theme="dark"] .editorial-text,
+      [data-theme="dark"] .text-muted,
+      [data-theme="dark"] p {
+        color: #94a3b8 !important;
+      }
+
+      [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, 
+      [data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6,
+      [data-theme="dark"] .dept-title, 
+      [data-theme="dark"] label {
+        color: #f1f5f9 !important;
+      }
+
+      [data-theme="dark"] .kinetic-line {
+        color: white !important;
+      }
+      [data-theme="dark"] .kinetic-line:nth-child(2) {
+        color: var(--dept-gold) !important;
+      }
+      [data-theme="dark"] .cell-number {
+        color: var(--dept-accent) !important;
+      }
+      [data-theme="dark"] .textual-cell:hover {
+        background-color: var(--color-aqua) !important;
+      }
+      [data-theme="dark"] .textual-cell:hover .cell-number {
+        color: white !important;
+      }
+      [data-theme="dark"] .btn-editorial {
+        border-color: var(--color-aqua) !important;
+        color: var(--color-aqua) !important;
+      }
+      [data-theme="dark"] .btn-editorial:hover {
+        background: var(--color-aqua) !important;
+        color: white !important;
+      }
+      [data-theme="dark"] .form-control,
+      [data-theme="dark"] .form-select {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+        color: #f1f5f9 !important;
+      }
+      [data-theme="dark"] img[style*="background: white"] {
+         background: transparent !important;
+         border-color: #334155 !important;
+      }
+
+      /* Navbar Dark Mode Reset */
+      [data-theme="dark"] .navbar.glass-effect {
+        background-color: #0f172a !important;
+        border-bottom: 1px solid #334155 !important;
+      }
+      [data-theme="dark"] .navbar .nav-link {
+        color: #f1f5f9 !important;
+      }
+      [data-theme="dark"] .navbar-brand > span:not(.text-primary-gradient) {
+        color: #f1f5f9 !important;
+      }
+      [data-theme="dark"] .navbar .nav-link:hover {
+        color: var(--color-aqua) !important;
+      }
+
+      /* Signature Icon Invert */
+      [data-theme="dark"] .fa-signature {
+         color: #f1f5f9 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- S1: Hero Section -->
+    <header class="hero-kinetic">
+      <div
+        class="container position-relative z-3 min-vh-100 d-flex align-items-center"
+      >
+        <div class="row align-items-center w-100 mt-5">
+          <div class="col-lg-7">
+            <div class="kinetic-text-wrap" style="overflow: hidden">
+              <span class="kinetic-line">Governance</span>
+            </div>
+            <div class="kinetic-text-wrap" style="overflow: hidden">
+              <span class="kinetic-line">Ethics &</span>
+            </div>
+            <div class="kinetic-text-wrap" style="overflow: hidden">
+              <span class="kinetic-line">Compliance.</span>
+            </div>
+          </div>
+          <div
+            class="col-lg-5 hero-content"
+            data-aos="fade-left"
+            data-aos-delay="800"
+          >
+            <i class="fas fa-balance-scale fa-3x text-gold mb-4"></i>
+            <p
+              class="lead"
+              style="
+                font-family: &quot;Outfit&quot;, sans-serif;
+                font-weight: 300;
+              "
+            >
+              Ensuring that the Panraf standard of care is upheld through
+              rigorous legal frameworks, exceptional administration, and an
+              unwavering commitment to patient rights.
+            </p>
+            <a href="#contact" class="btn btn-aqua rounded-pill px-5 py-3 glow-effect fw-bold mt-4 focus-ring"
+              >Submit Inquiry</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- S2: Admin Focus / Legal Framework -->
+    <section class="py-6 pt-0 mt-n5 position-relative z-3">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="editorial-block" data-aos="fade-up">
+              <span class="editorial-meta">Official Mandate — Art. I</span>
+              <h2 class="display-6 dept-title mb-4">Foundation of Trust</h2>
+              <p class="editorial-text drop-cap mb-4">
+                Behind every life-saving procedure is a robust administrative
+                and legal structure. At Panraf, our department ensures that all
+                clinical practices strictly comply with the National Health Act
+                and international medical directives. We oversee hospital
+                policies, manage risk protocols, and safeguard patient data
+                privacy, forming the backbone that allows our medical
+                professionals to practice with confidence.
+              </p>
+              <div class="row mt-5 pt-4 border-top">
+                <div class="col-md-6 mb-4 mb-md-0">
+                  <h4 class="dept-title text-gold mb-3">
+                    <i
+                      class="fas fa-folder-open me-2 text-muted"
+                      style="font-size: 1rem"
+                    ></i>
+                    Administration
+                  </h4>
+                  <p class="small text-muted font-family-outfit">
+                    Handling daily hospital logistics, staff coordination,
+                    resource allocation, and facility management to ensure
+                    seamless operations.
+                  </p>
+                </div>
+                <div class="col-md-6">
+                  <h4 class="dept-title text-gold mb-3">
+                    <i
+                      class="fas fa-gavel me-2 text-muted"
+                      style="font-size: 1rem"
+                    ></i>
+                    Legal Liaison
+                  </h4>
+                  <p class="small text-muted font-family-outfit">
+                    Navigating medical malpractice laws, reviewing vendor
+                    contracts, regulating patient dispute resolutions, and
+                    enforcing ethical practices.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Growth Stats / Textual Grid -->
+    <section class="py-6">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-6" data-aos="fade-right">
+            <span class="editorial-meta border-0">Quantitative Impact</span>
+            <h2 class="display-5 dept-title">Institutional Standing</h2>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left">
+            <p class="editorial-text ms-lg-5 text-muted">
+              Our metrics define our efficiency. Through transparent reporting
+              and rigorous audits, we maintain the hospital's reputation as a
+              leader in healthcare compliance.
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+            <div class="textual-grid">
+              <!-- Cell 1 -->
+              <div class="textual-cell">
+                <span class="cell-number"
+                  >100<span style="font-size: 2rem">%</span></span
+                >
+                <span class="cell-label">Regulatory Compliance</span>
+              </div>
+              <!-- Cell 2 -->
+              <div class="textual-cell">
+                <span class="cell-number">0</span>
+                <span class="cell-label">Active Litigation Cases</span>
+              </div>
+              <!-- Cell 3 -->
+              <div class="textual-cell">
+                <span class="cell-number"
+                  >48<span style="font-size: 2rem">h</span></span
+                >
+                <span class="cell-label">Grievance Resolution</span>
+              </div>
+              <!-- Cell 4 -->
+              <div class="textual-cell">
+                <span class="cell-number">5</span>
+                <span class="cell-label">ISO Certifications Maintained</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Directorship/Team -->
+    <section class="py-6" style="background: rgba(212, 175, 55, 0.05)">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-5 order-2 order-lg-1" data-aos="fade-right">
+            <img loading="lazy" decoding="async"
+              src="../img/staffs/Dr.Nelson.png"
+              alt="Director"
+              class="img-fluid border shadow-sm"
+              style="padding: 10px; background: white"
+            />
+          </div>
+          <div
+            class="col-lg-7 order-1 order-lg-2 mb-5 mb-lg-0 pl-lg-5"
+            data-aos="fade-left"
+          >
+            <span class="editorial-meta">Leadership — Art. II</span>
+            <h2 class="display-4 dept-title mb-4">Dr. Nelson Iwanose</h2>
+            <h5
+              class="text-gold mb-4"
+              style="
+                font-family: &quot;Outfit&quot;, sans-serif;
+                font-weight: 400;
+                letter-spacing: 1px;
+              "
+            >
+              Director of Administration
+            </h5>
+            <p class="editorial-text mb-5">
+              "A hospital is an intricate ecosystem. Medical professionals heal
+              the body, but it is the duty of the administration to ensure that
+              the environment itself is healthy, legally sound, and
+              resource-abundant. We do not just manage a hospital; we protect a
+              sanctuary for healing."
+            </p>
+            <div class="d-flex align-items-center gap-4 border-top pt-4">
+              <i
+                class="fas fa-signature fa-3x"
+                style="color: var(--dept-base); opacity: 0.8"
+              ></i>
+              <span
+                style="
+                  font-family: &quot;Outfit&quot;, sans-serif;
+                  font-size: 0.8rem;
+                  color: #aaa;
+                  text-transform: uppercase;
+                "
+                >Approved & Signed</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: CTA / Contact Form -->
+    <section id="contact" class="pb-6">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center" data-aos="fade-up">
+            <i class="fas fa-envelope-open-text fa-2x text-gold mb-3"></i>
+            <h2 class="display-5 dept-title mb-3">Official Inquiries</h2>
+            <p class="text-muted mb-5 font-family-outfit">
+              For vendor proposals, legal notices, media requests, or
+              administrative concerns, please reach out to our office.
+            </p>
+
+            <form
+              class="bg-white p-5 border text-start shadow-sm flex flex-col gap-3"
+            >
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label
+                    class="form-label"
+                    style="
+                      font-family: &quot;Outfit&quot;, sans-serif;
+                      font-size: 0.8rem;
+                    "
+                    >ENTITY/NAME</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control rounded-0 border-dark"
+                    placeholder="John Doe"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label
+                    class="form-label"
+                    style="
+                      font-family: &quot;Outfit&quot;, sans-serif;
+                      font-size: 0.8rem;
+                    "
+                    >EMAIL</label
+                  >
+                  <input
+                    type="email"
+                    class="form-control rounded-0 border-dark"
+                    placeholder="contact@domain.com"
+                  />
+                </div>
+                <div class="col-12 mt-3">
+                  <label
+                    class="form-label"
+                    style="
+                      font-family: &quot;Outfit&quot;, sans-serif;
+                      font-size: 0.8rem;
+                    "
+                    >SUBJECT CATEGORY</label
+                  >
+                  <select class="form-select rounded-0 border-dark">
+                    <option>Legal Matter</option>
+                    <option>Procurement / Vendor</option>
+                    <option>Patient Relations</option>
+                    <option>Other Administration</option>
+                  </select>
+                </div>
+                <div class="col-12 mt-3">
+                  <label
+                    class="form-label"
+                    style="
+                      font-family: &quot;Outfit&quot;, sans-serif;
+                      font-size: 0.8rem;
+                    "
+                    >CORRESPONDENCE</label
+                  >
+                  <textarea
+                    class="form-control rounded-0 border-dark"
+                    rows="4"
+                  ></textarea>
+                </div>
+                <div class="col-12 mt-4 text-center">
+                  <button
+                    type="submit"
+                    class="btn btn-aqua rounded-pill px-5 py-3 glow-effect fw-bold focus-ring w-100"
+                  >
+                    Submit Documentation
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

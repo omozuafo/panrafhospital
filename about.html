@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | Panraf Hospital</title>
+    <link rel="preload" as="image" href="img/hero/about-hero.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link rel="icon" href="img/logo/logo.png" type="image/png" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a
+          class="navbar-brand fw-bold d-flex align-items-center"
+          href="index.html"
+        >
+          <img
+            src="img/logo/logo.png"
+            alt="Panraf Hospital Logo"
+            class="me-2"
+            style="height: 30px"
+          />
+          <span class="brand-text d-inline-block pt-1"
+            >Panraf<span class="text-aqua">Hospital</span></span
+          >
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="departments/sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="hero-section d-flex align-items-center"
+      style="
+        background: url(&quot;img/Immunization/ababy.jpg&quot;) center/cover
+          no-repeat;
+      "
+    >
+      <div class="hero-overlay"></div>
+      <div class="container position-relative z-2">
+        <div class="row">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+            <span
+              class="badge bg-aqua-soft text-aqua mb-3 px-3 py-2 rounded-pill shadow-sm"
+              >WHO WE ARE</span
+            >
+            <h1 class="display-3 fw-bold text-white mb-4">
+              DEDICATED TO CARE, <br />COMMITTED TO LIFE.
+            </h1>
+            <p class="lead text-white-50 mb-5 w-75">
+              Panraf Hospital is more than just a medical facility; we are a
+              family of caregivers dedicated to providing world-class healthcare
+              with compassion, integrity, and excellence.
+            </p>
+            <div class="d-flex gap-3">
+              <a
+                href="#contact"
+                class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect fw-bold shadow-lg text-white"
+                >Contact Us</a
+              >
+              <a
+                href="#mission"
+                class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold shadow-sm"
+                >Our Mission</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Our Story Section -->
+    <section class="py-6">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+            <img loading="lazy" decoding="async"
+              src="img/Pateint Care/IMG-20260105-WA0037.jpg"
+              onerror="this.src = 'https://placehold.co/600x400?text=Our+Story'"
+              class="img-fluid rounded-4 shadow-lg about-img"
+              alt="Panraf Story"
+            />
+          </div>
+          <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+            <h6 class="text-aqua fw-bold text-uppercase ls-1">Our Story</h6>
+            <h2 class="fw-bold mb-4">A Legacy of Healing & Hope</h2>
+            <p class="text-muted">
+              Founded with a vision to provide accessible, world-class
+              healthcare, Panraf Hospital has grown from a modest clinic into a
+              multi-specialty medical center serving Abuja and Nasarawa. Our
+              journey is defined by a relentless commitment to saving lives and
+              improving community health.
+            </p>
+            <p class="text-muted">
+              Under the guidance of our Managing Director, Dr. Odia Festus, and
+              Director Admin, Dr. Nelson Iwanose, we have cultivated a culture
+              where patient dignity comes first. From our Headquarters in Nyanya
+              to our branches in Masaka and Kurudu, our mission remains the
+              same: Excellence in every heartbeat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Services (Best Nurse Care) -->
+    <section class="py-6 section-bg">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">
+            Excellence in Care
+          </h6>
+          <h2 class="fw-bold">Our Core Services</h2>
+          <div class="divider mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+            <div
+              class="card h-100 border-0 p-4 text-center hover-lift rounded-4 shadow-sm"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 70px; height: 70px"
+              >
+                <i class="fas fa-user-nurse fa-2x"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Best Nursing Care</h4>
+              <p class="text-muted">
+                Our nursing team is the backbone of Panraf. Trained in
+                compassion and rapid response, they ensure every patient feels
+                like family.
+              </p>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div
+              class="card h-100 border-0 p-4 text-center hover-lift rounded-4 shadow-sm"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 70px; height: 70px"
+              >
+                <i class="fas fa-stethoscope fa-2x"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Specialist Clinics</h4>
+              <p class="text-muted">
+                From Pediatrics to Surgery, our consultants bring decades of
+                experience to diagnose and treat complex conditions.
+              </p>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div
+              class="card h-100 border-0 p-4 text-center hover-lift rounded-4 shadow-sm"
+            >
+              <div
+                class="icon-box-lg bg-aqua-light text-aqua rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 70px; height: 70px"
+              >
+                <i class="fas fa-flask fa-2x"></i>
+              </div>
+              <h4 class="fw-bold mb-3">24/7 Laboratory</h4>
+              <p class="text-muted">
+                Our automated lab delivers accurate results swiftly, enabling
+                our doctors to make informed decisions without delay.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership / Team Section -->
+    <section class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Leadership</h6>
+          <h2 class="fw-bold">Meet Our Leaders</h2>
+          <div class="divider mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <!-- Matron -->
+          <div class="col-lg-3 col-md-4" data-aos="fade-up">
+            <div class="doctor-card rounded-4 overflow-hidden">
+              <div class="doctor-img-wrapper">
+                <img loading="lazy" decoding="async"
+                  src="img/Nurse/Dame.png"
+                  onerror="
+                    this.src = 'https://placehold.co/400x500?text=Matron'
+                  "
+                  alt="Hospital Matron"
+                />
+                <div class="doctor-info-overlay">
+                  <p class="doctor-role">
+                    Head of Nursing Services dedicated to compassionate care
+                  </p>
+                  <div class="doctor-stats">
+                    <h5 class="doctor-name">
+                      Matron Dame Odia Patience
+                      <i class="fas fa-check-circle verified-badge"></i>
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MD -->
+          <div
+            class="col-lg-3 col-md-4"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="doctor-card rounded-4 overflow-hidden">
+              <div class="doctor-img-wrapper">
+                <img loading="lazy" decoding="async"
+                  src="img/Doctors/Md.jpg"
+                  onerror="
+                    this.src = 'https://placehold.co/400x500?text=Dr.+Odia'
+                  "
+                  alt="Dr. Odia Festus"
+                />
+                <div class="doctor-info-overlay">
+                  <p class="doctor-role">
+                    Managing Director with focus on patient care & innovation
+                  </p>
+                  <div class="doctor-stats">
+                    <h5 class="doctor-name">
+                      Dr. Odia Festus
+                      <i class="fas fa-check-circle verified-badge"></i>
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DA -->
+          <div
+            class="col-lg-3 col-md-4"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="doctor-card rounded-4 overflow-hidden">
+              <div class="doctor-img-wrapper">
+                <img loading="lazy" decoding="async"
+                  src="img/staffs/Dr.Nelson.png"
+                  onerror="
+                    this.src = 'https://placehold.co/400x500?text=Dr.+Nelson'
+                  "
+                  alt="Dr. Nelson Odia"
+                />
+                <div class="doctor-info-overlay">
+                  <p class="doctor-role">
+                    Director of Administration committed to hospital excellence
+                  </p>
+                  <div class="doctor-stats">
+                    <h5 class="doctor-name">
+                      Dr. Nelson Iwanose
+                      <i class="fas fa-check-circle verified-badge"></i>
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NHIS Section -->
+    <section class="py-6 bg-aqua text-white position-relative">
+      <div class="container position-relative z-2">
+        <div class="row align-items-center">
+          <div class="col-lg-8" data-aos="fade-right">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <i class="fas fa-id-card fa-3x"></i>
+              <h2 class="fw-bold mb-0">NHIA Accredited Provider</h2>
+            </div>
+            <p class="lead opacity-90 mb-4">
+              Panraf Hospital is fully accredited by the National Health
+              Insurance Authority (NHIA). We believe that quality healthcare
+              should be affordable and accessible to all.
+            </p>
+            <ul class="list-unstyled d-flex flex-wrap gap-4 mb-0">
+              <li class="d-flex align-items-center gap-2">
+                <i class="fas fa-check-circle"></i> Federal Staff
+              </li>
+              <li class="d-flex align-items-center gap-2">
+                <i class="fas fa-check-circle"></i> State Programs
+              </li>
+              <li class="d-flex align-items-center gap-2">
+                <i class="fas fa-check-circle"></i> Private HMOs
+              </li>
+              <li class="d-flex align-items-center gap-2">
+                <i class="fas fa-check-circle"></i> Family & Individual Plans
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4 text-center mt-5 mt-lg-0" data-aos="fade-left">
+            <div class="glass-card p-4 rounded-4">
+              <h5 class="fw-bold mb-3">Have an HMO Plan?</h5>
+              <p class="small text-muted mb-4">
+                Visit our NHIS desk today for seamless registration and care.
+              </p>
+              <a
+                href="index.html#contact"
+                class="btn btn-aqua rounded-pill w-100 glow-effect"
+                >Contact NHIS Desk</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Testimonials -->
+    <section class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Testimonials</h6>
+          <h2 class="fw-bold">What Our Patients Say</h2>
+          <div class="divider mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up">
+            <div class="card h-100 border-0 shadow-sm p-4 rounded-4 bg-card">
+              <div class="mb-3 text-warning">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p class="text-muted fst-italic mb-4">
+                "The nurses at Panraf are angels. They took such good care of my
+                mother during her surgery. I am forever grateful."
+              </p>
+              <div class="d-flex align-items-center gap-3">
+                <div class="bg-aqua-light rounded-circle p-2 text-aqua">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Mrs. Adewale</h6>
+                  <small class="text-muted">Nyanya Resident</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100 border-0 shadow-sm p-4 rounded-4 bg-card">
+              <div class="mb-3 text-warning">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p class="text-muted fst-italic mb-4">
+                "Best hospital in Masaka. Clean environment, modern equipment,
+                and the doctors actually listen to you."
+              </p>
+              <div class="d-flex align-items-center gap-3">
+                <div class="bg-aqua-light rounded-circle p-2 text-aqua">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Mr. John Okafor</h6>
+                  <small class="text-muted">Business Owner</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 border-0 shadow-sm p-4 rounded-4 bg-card">
+              <div class="mb-3 text-warning">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i>
+              </div>
+              <p class="text-muted fst-italic mb-4">
+                "Their NHIS process is smooth and stress-free. I didn't have to
+                wait or beg to be attended to. Highly recommended."
+              </p>
+              <div class="d-flex align-items-center gap-3">
+                <div class="bg-aqua-light rounded-circle p-2 text-aqua">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Hajiya Fatima</h6>
+                  <small class="text-muted">Civil Servant</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer (Same as Index) -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a
+              class="navbar-brand fw-bold d-flex align-items-center"
+              href="index.html"
+            >
+              <img
+                src="img/logo/logo.png"
+                alt="Panraf Hospital Logo"
+                class="me-2"
+                style="height: 30px"
+              />
+              <span class="brand-text d-inline-block pt-1"
+                >Panraf<span class="text-aqua">Hospital</span></span
+              >
+            </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

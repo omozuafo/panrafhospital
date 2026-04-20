@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nursing Department | Panraf Hospital</title>
+    <link rel="preload" as="image" href="../img/Nurse/pexels-speakme.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      /* Hero Specific Background */
+      .hero-nursing {
+        background: url("../img/Nurse/pexels-speakme.jpg") top center/cover
+          no-repeat;
+      }
+
+      /* Stats U3: Timeline Milestones */
+      .nursing-timeline {
+        position: relative;
+        padding-left: 3rem;
+      }
+      .nursing-timeline::before {
+        content: "";
+        position: absolute;
+        left: 15px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--text-main);
+        opacity: 0.1;
+      }
+      .timeline-node {
+        position: relative;
+        margin-bottom: 3rem;
+      }
+      .timeline-dot {
+        position: absolute;
+        left: -3rem;
+        top: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--color-aqua);
+        border: 4px solid var(--bg-body);
+        z-index: 2;
+        box-shadow: 0 0 15px rgba(0, 200, 150, 0.4);
+      }
+      .timeline-content {
+        background: var(--bg-card);
+        padding: 2rem;
+        border-radius: 0 2rem 2rem 2rem;
+        position: relative;
+        transition: transform 0.4s ease;
+      }
+      .timeline-content:hover {
+        transform: translateX(10px);
+      }
+      .timeline-content::before {
+        content: "";
+        position: absolute;
+        left: -15px;
+        top: 8px;
+        border-style: solid;
+        border-width: 15px 15px 15px 0;
+        border-color: transparent var(--bg-card) transparent transparent;
+      }
+
+      /* Custom Cards */
+      .care-card {
+        background: var(--bg-card);
+        border-radius: 2rem;
+        color: var(--text-main);
+        transition: all 0.4s ease;
+        padding: 3rem 2rem;
+        border: 1px solid var(--border-color);
+      }
+      .care-card:hover {
+        background: var(--color-aqua);
+        transform: translateY(-10px);
+        color: white;
+      }
+      .care-card:hover .care-icon {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+      .care-card:hover .card-text,
+      .care-card:hover .card-title {
+        color: white !important;
+      }
+      .care-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--bg-body);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: var(--color-aqua);
+        border: 1px solid var(--border-color);
+      }
+      /* Mobile Hero fix removed */
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+                aria-label="Toggle Theme"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- S1: Premium Hero Section -->
+    <header
+      id="home"
+      class="hero-section hero-nursing d-flex align-items-center"
+    >
+      <div class="hero-overlay"></div>
+      <div class="container position-relative z-2">
+        <div class="row">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+            <span
+              class="badge bg-aqua-soft text-aqua mb-3 px-3 py-2 rounded-pill"
+              >Compassionate Care Center</span
+            >
+            <h1 class="display-3 fw-bold text-white mb-4">
+              <i>The Heart</i> of <br />Healthcare.
+            </h1>
+            <p class="lead text-white-50 mb-5 w-75">
+              Our dedicated nursing professionals combine medical expertise with
+              profound empathy, ensuring that every patient receives the care
+              and comfort they deserve on their path to recovery.
+            </p>
+            <div class="d-flex gap-3">
+              <a
+                href="#contact"
+                class="btn btn-aqua btn-lg rounded-pill px-5 glow-effect fw-bold"
+                >Book Appointment</a
+              >
+              <a
+                href="#services"
+                class="btn btn-outline-light btn-lg rounded-pill px-5 glow-effect"
+                >Our Services</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- S2: Overview (Care Curves) -->
+    <section class="py-6 section-bg">
+      <div class="container pb-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-aqua fw-bold text-uppercase ls-1">Services</h6>
+          <h2 class="display-6 fw-bold">Compassionate Core Services</h2>
+          <div class="divider mx-auto mt-3 bg-aqua"></div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="care-card shadow-sm h-100">
+              <div class="care-icon">
+                <i class="fas fa-hand-holding-medical"></i>
+              </div>
+              <h4 class="card-title fw-bold">Inpatient Care</h4>
+              <p class="small card-text text-muted">
+                Ensuring round-the-clock monitoring and specialized care during
+                hospital stays with unmatched attention to detail.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="care-card shadow-sm h-100">
+              <div class="care-icon"><i class="fas fa-baby-carriage"></i></div>
+              <h4 class="card-title fw-bold">Maternal Nursing</h4>
+              <p class="small card-text text-muted">
+                Expert prenatal, delivery, and postpartum support for mothers
+                and newborns in a soothing environment.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="care-card shadow-sm h-100">
+              <div class="care-icon"><i class="fas fa-heart"></i></div>
+              <h4 class="card-title fw-bold">Post-Op Recovery</h4>
+              <p class="small card-text text-muted">
+                Dedicated surgical nursing teams focusing on pain management,
+                rehabilitation, and full recovery.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Stats / Milestones Timeline -->
+    <section class="py-6 position-relative">
+      <div class="container pt-5">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="text-center mb-5" data-aos="fade-up">
+              <h6 class="text-aqua fw-bold text-uppercase ls-1">Milestones</h6>
+              <h2 class="display-6 fw-bold mb-4">Our Care Milestones</h2>
+              <div class="divider mx-auto mt-3 bg-aqua"></div>
+            </div>
+
+            <div class="nursing-timeline">
+              <!-- Node 1 -->
+              <div class="timeline-node" data-aos="fade-up">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content shadow-sm">
+                  <h4 class="fs-4 fw-bold text-aqua mb-2">
+                    15,000+ Patient Recoveries
+                  </h4>
+                  <p class="mb-0 text-muted">
+                    Successfully guided thousands of patients through
+                    post-operative and critical care recovery over the past
+                    decade.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Node 2 -->
+              <div
+                class="timeline-node"
+                data-aos="fade-up"
+                data-aos-delay="100"
+              >
+                <div class="timeline-dot"></div>
+                <div class="timeline-content shadow-sm">
+                  <h4 class="fs-4 fw-bold text-aqua mb-2">
+                    1:4 Nurse-to-Patient Ratio
+                  </h4>
+                  <p class="mb-0 text-muted">
+                    Maintaining an exceptional staffing ratio to ensure
+                    individualized attention and superior observational care.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Node 3 -->
+              <div
+                class="timeline-node"
+                data-aos="fade-up"
+                data-aos-delay="200"
+              >
+                <div class="timeline-dot"></div>
+                <div class="timeline-content shadow-sm">
+                  <h4 class="fs-4 fw-bold text-aqua mb-2">
+                    98% Satisfaction Rate
+                  </h4>
+                  <p class="mb-0 text-muted">
+                    Consistently rated excellent in bedside manner,
+                    responsiveness, and emotional support by departing patients.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Team / Process -->
+    <section class="py-6 section-bg">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+            <h6 class="text-aqua fw-bold text-uppercase ls-1">Leadership</h6>
+            <h2 class="display-6 fw-bold mb-4"><i>Meet</i> Our Matron</h2>
+            <p class="lead text-muted mb-4">
+              Led by experienced professionals, our nursing team embodies the
+              perfect balance of advanced medical training and human compassion.
+            </p>
+            <ul class="list-unstyled text-muted d-flex flex-column gap-3">
+              <li>
+                <i class="fas fa-check text-aqua me-2"></i> Continuing Medical
+                Education
+              </li>
+              <li>
+                <i class="fas fa-check text-aqua me-2"></i> Advanced Basic Life
+                Support
+              </li>
+              <li>
+                <i class="fas fa-check text-aqua me-2"></i> Trauma & Critical
+                Care Certified
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-6 offset-lg-1" data-aos="fade-left">
+            <img loading="lazy" decoding="async"
+              src="../img/Nurse/Dame.png"
+              alt="Chief Matron"
+              class="img-fluid rounded-4 shadow-lg"
+              style="max-height: 600px; object-fit: cover; width: 100%;"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: CTA -->
+    <section
+      id="contact"
+      class="py-6 text-center position-relative"
+      style="background: var(--color-aqua-dark)"
+    >
+      <div class="container position-relative z-2">
+        <h2 class="display-5 fw-bold text-white mb-4">
+          Experience Specialized Nursing Care
+        </h2>
+        <p class="lead text-white-50 mb-5 mx-auto" style="max-width: 600px">
+          From maternal to post-operative recovery, our nursing staff is here to
+          help you heal.
+        </p>
+        <a
+          href="#booking"
+          class="btn btn-aqua btn-lg rounded-pill px-5 fw-bold glow-effect"
+          >Book an Appointment</a
+        >
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Headquarters</strong><br />
+                  Nyanya, Phase 4, Abuja
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  Masaka, Nasarawa State
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div>
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  Kurudu, Abuja
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua rounded-pill px-4 ms-2" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>
